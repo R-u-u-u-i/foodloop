@@ -109,9 +109,12 @@
       </div></article>`;
   }
 
+  let lastHTML = null;
   function render(){
     const list = visible();
-    wall.innerHTML = list.map(cardHTML).join('');
+    const html = list.map(cardHTML).join('');
+    // 內容沒變就不重畫：聊聊每送一句、關閉視窗都會發 fl:state，整面重畫會讓背景一跳一跳
+    if (html !== lastHTML){ wall.innerHTML = html; lastHTML = html; }
     empty.hidden = list.length > 0;
     empty.innerHTML = view.mine ? '你還沒有貼文。<br>家裡有多的、或正好缺什麼，都可以貼一則。' : '這一站沒有符合的貼文。<br>換個條件看看，或是自己貼一則。';
     newId = null;
