@@ -220,5 +220,6 @@
   cur = reduce ? .845 : scrollP();
   beat = reduce ? 5 : targetBeat(cur);      // 重新整理時直接回到該在的狀態
   render(); req();
+  stage.classList.add('ready');             // 位置擺好了才讓舞台出現
   if (reduce) removeEventListener('scroll', req);
 })();

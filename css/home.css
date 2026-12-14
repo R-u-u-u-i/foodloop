@@ -4,6 +4,10 @@
 
 /* 舞台：1360 × 1400 畫布，由 JS 依視窗縮放 */
 .stage{ position:absolute; left:0; top:0; width:1360px; height:1400px; transform-origin:0 0; will-change:transform; }
+/* 首頁第一幕的舞台：等 home.js 第一次擺好位置才出現，避免番茄先以原尺寸閃一下；JS 出問題時 3 秒後照樣顯示 */
+#stage{ visibility:hidden; animation:stageShow 0s 3s forwards; }
+#stage.ready{ visibility:visible; animation:none; }
+@keyframes stageShow{ to{ visibility:visible; } }
 .lay{ position:absolute; }
 .over{ left:0; top:0; width:1360px; height:1400px; pointer-events:none; }
 .clipper{ left:0; top:0; width:1360px; height:1400px; pointer-events:none; }
