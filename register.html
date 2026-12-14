@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>註冊｜食路 FoodLoop</title>
+<script>/* 從換頁轉場過來：在頁面畫出來之前，先把上一頁畫好的施工圖原樣擺回去，銜接時才不會閃一下 */try{var r=JSON.parse(sessionStorage.getItem("fl.sheet")||"null"),h=sessionStorage.getItem("fl.sheetHTML"),f=location.pathname.split("/").pop()||"index.html";if(r){document.documentElement.classList.add("sheet-in");if(h&&r.f===f&&Date.now()-r.t<8000){var d=document.createElement("div");d.className="sheet sheet--pre";d.setAttribute("aria-hidden","true");d.innerHTML=h;document.documentElement.appendChild(d)}}}catch(e){}</script>
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<meta name="description" content="辦一張食路的上車票：個人或商家，註冊後就能貼文、聊聊和預留。">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/font-dela.css">
+<link rel="stylesheet" href="css/lenis.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/chrome.css">
+<link rel="stylesheet" href="css/account.css">
+<link rel="stylesheet" href="css/chat.css">
+<link rel="stylesheet" href="css/register.css">
+<script>/* 從換頁轉場過來時，先把圖紙會用到的字型叫起來，圖紙上的字才不會晚一步換字型 */if(document.fonts&&document.documentElement.classList.contains("sheet-in")){try{["400 100px \"Dela FL\"","900 40px \"Noto Sans TC\"","700 16px \"Noto Sans TC\"","400 16px \"Noto Sans TC\"","400 12px \"JetBrains Mono\"","600 12px \"JetBrains Mono\""].forEach(function(f){document.fonts.load(f,"No.0123456789首頁逛食物流動指南路新思在好味道關於我們註冊一顆番茄，從這裡出發多的、缺都貼份四個站拉下換想法大袋怎麼吃完如果也有辦張上車票扭蛋警示燈時鐘牌扳手把STATIONSHEETSCALETITLEDATEFOODLOOPROUTEDRAWING")})}catch(e){}}</script>
+</head>
+<body data-page="register" data-station="ID ／ 註冊">
+
+<main class="rg">
+  <section class="phero">
+    <div>
+      <p class="eyebrow mono"><b>ID</b> TICKET ／ 註冊</p>
+      <h1 class="phero__h display">辦一張上車票。</h1>
+      <p class="phero__p">註冊後就能貼文、聊聊和預留。選一種身分，填三四格就好。</p>
+    </div>
+  </section>
+  <div class="prail" aria-hidden="true"></div>
+
+  <form class="rg__card" id="rgForm" novalidate>
+    <fieldset class="rg__who">
+      <legend class="rg__legend"><span class="mono">01</span> 你是誰</legend>
+      <label class="who">
+        <input type="radio" name="type" value="person" checked>
+        <span class="who__card">
+          <svg class="who__art" viewBox="0 0 120 96" aria-hidden="true">
+            <path d="M14 88h92" stroke="#292827" stroke-width="3" stroke-linecap="round"/>
+            <path d="M24 46 60 18l36 28v42H24z" fill="#307F9F" stroke="#292827" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M18 50 60 15l42 35" fill="none" stroke="#292827" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18 50 60 15l42 35" fill="none" stroke="#F4E8D5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="34" y="54" width="18" height="16" rx="3" fill="#DCEAEF" stroke="#292827" stroke-width="3"/>
+            <path d="M43 54v16M34 62h18" stroke="#292827" stroke-width="2"/>
+            <rect x="64" y="58" width="18" height="30" rx="4" fill="#F4E8D5" stroke="#292827" stroke-width="3"/>
+            <circle cx="78" cy="73" r="2" fill="#292827"/>
+            <circle cx="98" cy="80" r="9" fill="#E85D35" stroke="#292827" stroke-width="3"/>
+            <path d="M95 71c2-3 6-3 7 0" fill="none" stroke="#292827" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <b>個人</b>
+          <small>家裡多的、缺的，都可以貼一則，和住附近的人約時間地點。</small>
+          <i class="who__tick" aria-hidden="true"></i>
+        </span>
+      </label>
+      <label class="who">
+        <input type="radio" name="type" value="shop">
+        <span class="who__card">
+          <svg class="who__art" viewBox="0 0 120 96" aria-hidden="true">
+            <path d="M14 88h92" stroke="#292827" stroke-width="3" stroke-linecap="round"/>
+            <rect x="22" y="40" width="76" height="48" rx="4" fill="#307F9F" stroke="#292827" stroke-width="3"/>
+            <rect x="30" y="54" width="30" height="22" rx="3" fill="#DCEAEF" stroke="#292827" stroke-width="3"/>
+            <path d="M36 70c3-6 9-8 18-6" fill="none" stroke="#FAF4EA" stroke-width="3" stroke-linecap="round"/>
+            <rect x="68" y="56" width="20" height="32" rx="3" fill="#F4E8D5" stroke="#292827" stroke-width="3"/>
+            <path d="M18 24h84v10H18z" fill="#FAF4EA" stroke="#292827" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M18 34h14v6a7 7 0 0 1-14 0zM46 34h14v6a7 7 0 0 1-14 0zM74 34h14v6a7 7 0 0 1-14 0z" fill="#E85D35" stroke="#292827" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M32 34h14v6a7 7 0 0 1-14 0zM60 34h14v6a7 7 0 0 1-14 0zM88 34h14v6a7 7 0 0 1-14 0z" fill="#FAF4EA" stroke="#292827" stroke-width="3" stroke-linejoin="round"/>
+          </svg>
+          <b>商家</b>
+          <small>店裡當天賣不完的，一次貼出來，大家各自預留一份、到店取貨。</small>
+          <i class="who__tick" aria-hidden="true"></i>
+        </span>
+      </label>
+    </fieldset>
+
+    <div class="rg__fields">
+      <p class="rg__legend"><span class="mono">02</span> 基本資料</p>
+      <label class="acc-f" data-for="person"><span>暱稱（別人看到的名字）</span><input name="name" maxlength="8" placeholder="例：小橘" autocomplete="nickname"><small class="acc-err" data-err="name"></small></label>
+      <div class="rg__row" data-for="shop" hidden>
+        <label class="acc-f"><span>店名</span><input name="shop" maxlength="12" placeholder="例：小麥麵包坊" autocomplete="organization"><small class="acc-err" data-err="shop"></small></label>
+        <label class="acc-f"><span>店在哪一區</span><select name="area"></select></label>
+      </div>
+      <label class="acc-f"><span>Email</span><input type="email" name="email" placeholder="例：tomato@foodloop.tw" autocomplete="email"><small class="acc-err" data-err="email"></small></label>
+      <label class="acc-f"><span>密碼</span><input type="password" name="pw" placeholder="至少 6 個字" autocomplete="new-password"><small class="acc-err" data-err="pw"></small></label>
+      <p class="acc-note"><i class="acc-note__i" aria-hidden="true">!</i>這是課程示範網站：資料只存在這台電腦的瀏覽器裡，密碼不會被儲存或傳送，請不要輸入你真正在用的密碼。</p>
+      <div class="rg__foot">
+        <p>已經有帳號？<button type="button" class="acc-link rg__login">直接登入</button></p>
+        <button class="press" type="submit">完成註冊 <i class="tri" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </form>
+</main>
+
+<script src="js/chrome.js"></script>
+<script src="js/account.js"></script>
+<script src="js/data.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/register.js"></script>
+<script src="js/vendor/lenis.min.js"></script>
+<script src="js/smooth.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/sheet.js"></script>
+</body>
+</html>

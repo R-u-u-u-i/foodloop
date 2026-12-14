@@ -1,0 +1,104 @@
+/* 食路｜聊聊視窗（全站共用，從逛逛食物搬出來） */
+/* ── 聊聊視窗 ── */
+.scrim{ position:fixed; inset:0; z-index:60; background:rgba(41,40,39,.38); opacity:0; transition:opacity .3s; }
+.scrim.on{ opacity:1; }
+.chat{ position:fixed; top:0; right:0; bottom:0; z-index:70; width:min(440px,100vw); display:flex; flex-direction:column; background:var(--paper); border-left:2px solid var(--ink);
+  transform:translateX(104%); transition:transform .4s var(--ease); box-shadow:-8px 0 0 rgba(41,40,39,.12); outline:none; }
+.chat.on{ transform:none; }
+.chat__head{ display:flex; align-items:center; justify-content:space-between; padding:16px 16px; border-bottom:2px solid var(--ink); background:var(--cream); }
+.chat__who{ display:flex; align-items:center; gap:12px; }
+.chat__who .av{ width:42px; height:42px; font-size:18px; }
+.chat__who b{ display:block; font-size:var(--fs-s); line-height:1.2; }
+.chat__who span{ font-size:var(--fs-xs); color:var(--blue-ui); }
+
+.chat__item{ display:flex; gap:12px; align-items:center; padding:12px 16px; border-bottom:2px solid var(--ink); background:var(--paper); }
+.chat__item .thumb{ position:relative; width:68px; height:52px; flex:none; border:2px solid var(--ink); border-radius:8px; overflow:hidden; }
+.chat__item .thumb img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.chat__item .thumb .ph b{ font-size:20px; }
+.chat__item .thumb .ph i{ display:none; }
+.chat__item .info{ min-width:0; font-size:var(--fs-xs); line-height:1.5; }
+.chat__item .info b{ font-size:var(--fs-s); font-weight:900; margin-right:8px; }
+.chat__item .info .tag{ font-size:var(--fs-xs); padding:0 8px; margin-right:8px; }
+
+.steps{ list-style:none; display:flex; padding:8px 16px; gap:0; font-size:var(--fs-xs); border-bottom:2px solid var(--ink); background:var(--cream); }
+.steps li{ flex:1; position:relative; text-align:center; padding-top:16px; font-family:var(--f-body); font-weight:700; color:rgba(41,40,39,.5); }
+.steps li::before{ content:""; position:absolute; top:0; left:50%; width:12px; height:12px; margin-left:-8px; border-radius:50%; background:var(--gray-l); border:2px solid var(--ink); z-index:1; }
+.steps li::after{ content:""; position:absolute; top:5px; left:calc(-50% + 6px); right:calc(50% + 6px); height:2px; background:rgba(41,40,39,.3); }
+.steps li:first-child::after{ display:none; }
+.steps li.done{ color:var(--ink); }
+.steps li.done::before{ background:var(--org); }
+.steps li.done::after{ background:var(--ink); }
+.steps li.now{ color:var(--org-d); }
+.steps li.now::before{ background:var(--paper); box-shadow:0 0 0 3px rgba(232,93,53,.35); }
+
+.chat__log{ flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:12px; background:
+  linear-gradient(var(--gray-l) 1px,transparent 1px) 0 0/100% 40px; }
+.chat__log > *{ flex-shrink:0; }
+.msg{ max-width:82%; font-size:var(--fs-s); line-height:1.55; padding:8px 16px; border:2px solid var(--ink); border-radius:16px; animation:msgIn .28s var(--ease) both; word-break:break-word; }
+@keyframes msgIn{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
+.msg--them{ align-self:flex-start; background:#fff; border-bottom-left-radius:4px; }
+.msg--me{ align-self:flex-end; background:var(--blue-ui); color:var(--paper); border-bottom-right-radius:4px; }
+.msg--sys{ align-self:center; max-width:94%; font-size:var(--fs-xs); text-align:center; border:2px dashed rgba(41,40,39,.45); background:transparent; border-radius:10px; padding:4px 12px; color:rgba(41,40,39,.8); }
+.msg--typing{ display:flex; gap:4px; padding:12px 16px; }
+.msg--typing i{ width:7px; height:7px; border-radius:50%; background:var(--ink); opacity:.35; animation:dot 1s infinite; }
+.msg--typing i:nth-child(2){ animation-delay:.15s; } .msg--typing i:nth-child(3){ animation-delay:.3s; }
+@keyframes dot{ 0%,100%{ transform:translateY(0); opacity:.3; } 40%{ transform:translateY(-4px); opacity:.9; } }
+
+.msg--plan{ align-self:stretch; max-width:none; background:var(--org-t); position:relative; border-radius:14px; padding:12px 16px; overflow:hidden; }
+.msg--plan h4{ font-size:var(--fs-xs); font-weight:900; color:var(--org-d); letter-spacing:.06em; margin-bottom:4px; }
+.msg--plan dl{ display:grid; grid-template-columns:3em 1fr; gap:2px 8px; font-size:var(--fs-s); }
+.msg--plan dt{ font-weight:700; color:var(--blue-ui); }
+.msg--plan .st{ display:inline-block; margin-top:8px; font-size:var(--fs-xs); font-weight:900; border:2px solid var(--ink); border-radius:999px; padding:0 8px; background:var(--paper); }
+.msg--plan.agreed{ background:var(--blue-t); }
+.msg--plan.agreed h4{ color:var(--blue-d); }
+.msg--plan .stamp{ font-size:20px; left:auto; right:14px; top:14px; transform:rotate(-9deg); animation:none; }
+.msg--plan.fresh .stamp{ animation:stampIn2 .45s cubic-bezier(.3,1.6,.5,1) both; }
+@keyframes stampIn2{ from{ transform:rotate(-9deg) scale(2.2); opacity:0; } to{ transform:rotate(-9deg) scale(1); opacity:1; } }
+
+.chat__quick{ display:flex; flex-wrap:wrap; gap:8px; padding:8px 16px 4px; }
+.chat__quick::-webkit-scrollbar{ display:none; }
+.chat__quick button{ font:inherit; font-size:var(--fs-s); font-weight:700; white-space:nowrap; cursor:pointer; border:2px solid var(--ink); border-radius:999px; background:var(--paper); padding:3px 16px; flex:none; }
+.chat__quick button:hover{ background:var(--ink); color:var(--paper); }
+.chat__quick button:focus-visible{ outline:3px solid var(--blue-ui); outline-offset:2px; }
+.chat__form{ display:flex; gap:8px; padding:8px 16px 12px; }
+.chat__form input{ flex:1; font:inherit; font-size:15.5px; border:2px solid var(--ink); border-radius:999px; padding:8px 16px; background:#fff; min-width:0; }
+.chat__form input:focus-visible{ outline:3px solid var(--blue-ui); outline-offset:1px; }
+.send{ font:inherit; font-weight:900; font-size:var(--fs-s); cursor:pointer; background:var(--ink); color:var(--paper); border:2px solid var(--ink); border-radius:999px; padding:0 16px; }
+.send:focus-visible{ outline:3px solid var(--blue-ui); outline-offset:2px; }
+
+.chat__act{ padding:0 16px 4px; }
+.act{ border:2px solid var(--ink); border-radius:14px; background:var(--cream); padding:12px 16px; display:grid; gap:8px; }
+.act__row{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.act .f > span{ font-size:var(--fs-xs); }
+.act .f select{ padding:8px 8px; font-size:var(--fs-s); }
+.act__btns{ display:flex; gap:8px; }
+.act .press{ cursor:pointer; font-family:inherit; font-size:var(--fs-s); padding:8px 16px; flex:1; justify-content:center; }
+.act .press--ghost{ flex:none; }
+.act__done{ font-size:var(--fs-xs); text-align:center; font-weight:700; color:var(--blue-d); padding:8px 0; }
+.chat__safe{ font-size:var(--fs-xs); color:rgba(41,40,39,.7); padding:8px 16px 16px; text-align:center; }
+
+
+/* ── 聊聊視窗會用到、但原本寫在逛逛食物裡的小元件（限定在視窗裡，不影響各頁） ── */
+.chat .av{ display:inline-grid; place-items:center; flex:none; width:28px; height:28px; border-radius:50%; background:var(--ink); color:var(--paper); font-style:normal; font-weight:900; font-size:13px; }
+.chat .av[data-c="1"]{ background:var(--org); } .chat .av[data-c="2"]{ background:var(--blue-ui); }
+.chat .ph{ position:absolute; inset:0; display:grid; place-items:center; background:var(--bg,var(--gray-l));
+  background-image:repeating-linear-gradient(135deg, transparent 0 14px, rgba(41,40,39,.06) 14px 16px); }
+.chat .ph b{ font-weight:900; color:rgba(41,40,39,.2); letter-spacing:.04em; }
+.chat .stamp{ position:absolute; z-index:3; font-weight:900; letter-spacing:.12em; color:var(--org-d); border:4px solid var(--org-d); border-radius:10px; padding:2px 16px; background:rgba(250,244,234,.88); }
+.chat .x{ all:unset; cursor:pointer; width:38px; height:38px; display:grid; place-items:center; border:2px solid var(--ink); border-radius:50%; font-weight:900; background:var(--paper); flex:none; }
+.chat .x:hover{ background:var(--ink); color:var(--paper); }
+.chat .x:focus-visible{ outline:3px solid var(--blue-ui); outline-offset:2px; }
+.chat .f{ display:grid; gap:8px; align-content:start; }
+.chat .f > span{ font-weight:700; }
+.chat .f select{ font:inherit; border:2px solid var(--ink); border-radius:10px; background:#fff; color:var(--ink); width:100%; }
+.chat .f select:focus-visible{ outline:3px solid var(--blue-ui); outline-offset:1px; }
+.chat .press[disabled]{ background:var(--gray-l); color:rgba(41,40,39,.6); box-shadow:0 4px 0 rgba(41,40,39,.35); border-color:rgba(41,40,39,.5); cursor:default; transform:none; }
+.chat .gmap{ display:flex; width:max-content; align-items:center; gap:8px; margin-top:8px; font-size:var(--fs-xs); font-weight:900; color:var(--blue-ui); text-decoration:underline; text-underline-offset:3px; }
+.chat .gmap .tri{ border-left-width:6px; border-top-width:4px; border-bottom-width:4px; }
+
+/* ── 取消約定 ── */
+.act--warn{ background:var(--org-t); }
+.act__q{ font-size:var(--fs-xs); font-weight:700; line-height:1.7; }
+.msg--plan.cancel{ background:var(--gray-l); }
+.msg--plan.cancel h4{ color:rgba(41,40,39,.55); }
+.msg--plan.cancel dl{ text-decoration:line-through; text-decoration-thickness:2px; color:rgba(41,40,39,.55); }

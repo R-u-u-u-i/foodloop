@@ -1,0 +1,100 @@
+/* 食路 機械版｜基礎設定（A+ 色票） */
+:root{
+  --blue-d:#1F5A73; --blue:#307F9F; --blue-l:#A9CBD8; --blue-t:#DCEAEF; --blue-ui:#276F8D;
+  --org-d:#B8431F;  --org:#E85D35;  --org-l:#F4B49C;  --org-t:#FAE1D6;
+  --cream:#F4E8D5; --paper:#FAF4EA; --gray:#BFC1BE; --gray-l:#E2E1DC; --ink:#292827;
+
+  --f-display:"Dela FL","Dela Gothic One","Noto Sans TC",sans-serif;
+  --f-body:"Noto Sans TC",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+
+  /* 字級規則：全站只用這五級（插畫、扭蛋機、販賣機、書本這類裝飾物裡的字不算）
+     xs  12px  編號、英文小標、標籤、提示、頁尾等輔助資訊
+     s   16px  內文、按鈕、導覽、說明文字
+     m   22px  卡片標題、切換鈕、重點數字
+     l   40px  區塊標題、看板標題（小螢幕縮到 30px）
+     xl  60px  每頁／每一幕的大標題（小螢幕縮到 40px）；4.2vw 讓八個字永遠放得進首頁 34vw 的文字欄 */
+  --fs-xs:12px; --fs-s:16px; --fs-m:22px;
+  --fs-l:clamp(30px, 2.8vw, 40px);
+  --fs-xl:clamp(40px, 4.2vw, 60px);
+}
+*{ box-sizing:border-box; margin:0; padding:0; }
+html{ -webkit-font-smoothing:antialiased; text-size-adjust:100%; }
+body{
+  font-family:var(--f-body); color:var(--ink); background:var(--cream);
+  line-height:1.75; font-size:var(--fs-s);
+  background-image:
+    linear-gradient(var(--gray-l) 1px,transparent 1px),
+    linear-gradient(90deg,var(--gray-l) 1px,transparent 1px);
+  background-size:56px 56px;
+}
+/* 全站統一細顆粒：只在這裡加，插畫本身不加 */
+body::after{
+  content:""; position:fixed; inset:0; z-index:100; pointer-events:none; opacity:.09;
+  will-change:transform; transform:translateZ(0);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.05' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+img{ display:block; max-width:none; }
+a{ color:inherit; }
+.mono{ font-family:var(--f-mono); font-weight:600; letter-spacing:.06em; }
+.display{ font-family:var(--f-display); font-weight:400; letter-spacing:.01em; line-height:1.12; }
+.eyebrow{ font-size:var(--fs-xs); font-weight:700; color:var(--blue-ui); display:flex; gap:8px; align-items:center; }
+.eyebrow b{ display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; background:var(--ink); color:var(--paper); font-weight:600; font-size:var(--fs-xs); letter-spacing:0; }
+
+/* 表單元件預設不繼承字型（瀏覽器會用系統字，中文在不同電腦上高低不一）：統一用網站的字 */
+button, input, select, textarea{ font-family:inherit; }
+
+/* 可按壓的實體按鈕 */
+.press{
+  display:inline-flex; align-items:center; gap:8px; text-decoration:none;
+  background:var(--org); color:var(--paper); font-weight:900; font-size:var(--fs-s);
+  padding:12px 24px; border:2px solid var(--ink); border-radius:12px; box-shadow:0 5px 0 var(--ink);
+  transition:transform .08s, box-shadow .08s;
+}
+.press:active{ transform:translateY(5px); box-shadow:0 0 0 var(--ink); }
+.press--ghost{ background:var(--paper); color:var(--ink); }
+.press--sm{ font-size:var(--fs-s); padding:8px 16px; box-shadow:0 4px 0 var(--ink); }
+.press--sm:active{ transform:translateY(4px); }
+
+.tag{ display:inline-block; font-weight:900; border:2px solid var(--ink); border-radius:999px; padding:2px 12px; }
+.tag--have{ background:var(--org); color:var(--paper); }
+.tag--want{ background:var(--blue-ui); color:var(--paper); }
+
+/* 頂部：在開場時縮成極小的站名，不搶畫面 */
+.top{
+  position:fixed; inset:0 0 auto 0; z-index:50; display:flex; align-items:center; gap:24px;
+  padding:16px clamp(20px,3vw,44px);
+}
+.brand{ display:flex; align-items:baseline; gap:8px; text-decoration:none; }
+.brand{ color:var(--ink); }               /* LOGO 顏色在這裡改：var(--ink)／var(--org)／var(--blue-ui) */
+.brand__logo{ display:block; height:52px; width:auto; }
+.top__station{ margin-left:auto; font-size:var(--fs-xs); }
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation:none !important; transition:none !important; }
+}
+
+/* 實心小三角：按鈕與連結的指示符號 */
+.press .tri{ margin-left:0; top:1px; }   /* 按鈕是 flex 置中；中文字形的視覺中心略低，三角形跟著下移 1px 才會和字對齊 */
+.tri{ display:inline-block; width:0; height:0; border-left:8px solid currentColor; border-top:5.5px solid transparent; border-bottom:5.5px solid transparent; margin-left:2px; vertical-align:middle; position:relative; top:-1px; transition:transform .15s; }
+.press:hover .tri, a:hover > .tri{ transform:translateX(3px); }
+/* 下拉選單：實心小三角，貼近文字 */
+select{ -webkit-appearance:none; appearance:none; cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M0 0h10L5 7z' fill='%23292827'/%3E%3C/svg%3E") !important;
+  background-repeat:no-repeat !important; background-position:right 14px center !important; background-size:10px 7px !important; padding-right:32px !important; }
+
+/* ── 捲軸：全站統一（像一條細鐵軌，滑塊是墨色的圓角膠囊）── */
+::-webkit-scrollbar{ width:14px; height:14px; }
+::-webkit-scrollbar-track{ background:linear-gradient(90deg, transparent 6px, rgba(41,40,39,.16) 6px, rgba(41,40,39,.16) 8px, transparent 8px); }
+::-webkit-scrollbar-track:horizontal{ background:linear-gradient(transparent 6px, rgba(41,40,39,.16) 6px, rgba(41,40,39,.16) 8px, transparent 8px); }
+::-webkit-scrollbar-thumb{ background-color:var(--ink); border:3px solid transparent; border-radius:999px; background-clip:padding-box; min-height:40px; }
+::-webkit-scrollbar-thumb:hover{ background-color:var(--blue-d); }
+::-webkit-scrollbar-thumb:active{ background-color:var(--org); }
+::-webkit-scrollbar-button{ display:none; width:0; height:0; }
+::-webkit-scrollbar-corner{ background:transparent; }
+@supports not selector(::-webkit-scrollbar){ *{ scrollbar-width:thin; scrollbar-color:var(--ink) transparent; } }
+
+/* 反白（選取文字、圖片）：用食路的淺橘底＋墨色字，取代瀏覽器預設的藍色 */
+::selection{ background:var(--org-l); color:var(--ink); }
+img::selection{ background:rgba(232,93,53,.28); }

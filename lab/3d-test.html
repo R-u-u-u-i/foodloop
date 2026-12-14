@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>食路｜3D 風格比對測試</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;900&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+  :root{ --cream:#F4E8D5; --ink:#292827; --gray-l:#E2E1DC; --blue-ui:#276F8D; }
+  *{ box-sizing:border-box; margin:0; }
+  body{ font-family:"Noto Sans TC",sans-serif; background:var(--cream); color:var(--ink);
+    background-image:linear-gradient(var(--gray-l) 1px,transparent 1px),linear-gradient(90deg,var(--gray-l) 1px,transparent 1px); background-size:56px 56px; }
+  header{ padding:28px 40px 8px; display:flex; justify-content:space-between; align-items:baseline; gap:20px; flex-wrap:wrap; }
+  h1{ font-size:22px; font-weight:900; }
+  header p{ font-size:14px; }
+  .row{ display:grid; grid-template-columns:1fr 1fr; gap:24px; padding:16px 40px 40px; height:calc(100vh - 90px); min-height:560px; }
+  .panel{ position:relative; border:3px solid var(--ink); border-radius:20px; overflow:hidden; background:#FAF4EA; }
+  .panel b{ position:absolute; left:16px; top:14px; z-index:2; font:600 12px "JetBrains Mono",monospace; letter-spacing:.08em; background:var(--ink); color:#FAF4EA; padding:4px 10px; border-radius:999px; }
+  canvas{ display:block; width:100%; height:100%; cursor:grab; }
+  canvas:active{ cursor:grabbing; }
+  .ref{ display:grid; place-items:center; height:100%; padding:30px; }
+  .ref{ position:absolute; inset:0; padding:56px 24px 24px; display:flex; justify-content:center; } .ref img{ height:100%; width:auto; }
+  .hint{ position:absolute; right:16px; bottom:12px; font-size:12px; opacity:.7; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<header>
+  <h1>3D 風格比對：同一棟公寓</h1>
+  <p>左邊是程式做的 3D（可以拖曳旋轉），右邊是 ChatGPT 的插畫。小鎮裡的房子會比這裡小很多。</p>
+</header>
+<div class="row">
+  <div class="panel"><b>3D ／ THREE.JS</b><canvas id="c"></canvas><span class="hint">拖曳可旋轉</span></div>
+  <div class="panel"><b>插畫 ／ CHATGPT</b><div class="ref"><img src="apt_ref.webp" alt="ChatGPT 畫的公寓插畫"></div></div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const C = { blue:0x307F9F, blueD:0x1F5A73, blueL:0xA9CBD8, blueT:0xDCEAEF, cream:0xF4E8D5, paper:0xFAF4EA, gray:0xBFC1BE, grayL:0xE2E1DC, org:0xE85D35, ink:0x292827 };
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene();
+
+/* 插畫感：三段色階的卡通材質（頂面亮、左面中、右面暗），加上沿法線外推的墨黑描邊 */
+const ramp = new THREE.DataTexture(new Uint8Array([120,120,120,255, 200,200,200,255, 255,255,255,255]), 3, 1);
+ramp.minFilter = ramp.magFilter = THREE.NearestFilter; ramp.needsUpdate = true;
+const toon = c => new THREE.MeshToonMaterial({ color:c, gradientMap:ramp });
+const OUTLINE = 0.045;
+const outlineMat = new THREE.MeshBasicMaterial({ color:C.ink, side:THREE.BackSide });
+outlineMat.onBeforeCompile = sh => {
+  sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\n transformed += normalize(normal) * ${OUTLINE.toFixed(3)};`);
+};
+const root = new THREE.Group(); scene.add(root);
+function add(geo, color, x, y, z, parent = root, outline = true) {
+  const m = new THREE.Mesh(geo, toon(color)); m.position.set(x, y, z); parent.add(m);
+  if (outline) { const o = new THREE.Mesh(geo, outlineMat); m.add(o); }
+  return m;
+}
+const rbox = (w, h, d, r = .12) => new RoundedBoxGeometry(w, h, d, 3, r);
+
+/* ---- 公寓：5 層＋屋頂 ---- */
+const FW = 4, FD = 4, FH = 1.55, SLAB = .34;
+for (let f = 0; f < 5; f++) {
+  const y = f * FH;
+  add(rbox(FW + .36, SLAB, FD + .36, .16), C.cream, 0, y + SLAB / 2, 0);          // 奶油色樓板
+  add(rbox(FW, FH - SLAB, FD, .1), C.blue, 0, y + SLAB + (FH - SLAB) / 2, 0);      // 藍色牆
+  // 兩面看得到的牆各兩扇窗
+  for (const [face, sx] of [['x', -.95], ['x', .95], ['z', -.95], ['z', .95]]) {
+    const g = new THREE.Group(); root.add(g);
+    const wy = y + SLAB + (FH - SLAB) / 2;
+    if (face === 'x') { g.position.set(FW / 2 + .02, wy, sx); g.rotation.y = Math.PI / 2; }
+    else { g.position.set(sx, wy, FD / 2 + .02); }
+    add(rbox(1.05, .78, .1, .06), C.cream, 0, 0, 0, g);
+    add(rbox(.8, .56, .08, .03), C.blueL, 0, 0, .04, g, false);
+    add(new THREE.BoxGeometry(.05, .56, .1), C.ink, 0, 0, .05, g, false);
+    add(new THREE.BoxGeometry(.8, .05, .1), C.ink, 0, 0, .05, g, false);
+  }
+  // 樓板上的鉚釘
+  for (let i = -1; i <= 1; i++) {
+    add(new THREE.SphereGeometry(.07, 10, 8), C.paper, i * 1.4, y + SLAB / 2, FD / 2 + .19, root, false);
+    add(new THREE.SphereGeometry(.07, 10, 8), C.paper, FW / 2 + .19, y + SLAB / 2, i * 1.4, root, false);
+  }
+  // 側面的小銘牌（像插畫裡右側的面板）
+  add(rbox(.55, .32, .08, .05), C.cream, FW / 2 + .04, y + SLAB + .45, FD / 2 - .55).rotation.y = Math.PI / 2;
+}
+// 屋頂
+const RY = 5 * FH;
+add(rbox(FW + .46, .38, FD + .46, .18), C.cream, 0, RY + .19, 0);
+add(rbox(FW - .1, .06, FD - .1, .03), C.blue, 0, RY + .39, 0, root, false);
+// 水塔
+const tank = new THREE.Group(); tank.position.set(.7, RY + .4, -.6); root.add(tank);
+for (const [lx, lz] of [[-.35, -.35], [.35, -.35], [-.35, .35], [.35, .35]]) add(new THREE.CylinderGeometry(.06, .06, .55, 10), C.cream, lx, .28, lz, tank);
+add(new THREE.CylinderGeometry(.62, .62, .9, 28), C.blueL, 0, 1, 0, tank);
+add(new THREE.CylinderGeometry(.64, .64, .12, 28), C.cream, 0, .62, 0, tank);
+add(new THREE.CylinderGeometry(.64, .64, .12, 28), C.cream, 0, 1.38, 0, tank);
+add(new THREE.SphereGeometry(.62, 28, 12, 0, Math.PI * 2, 0, Math.PI / 2), C.cream, 0, 1.45, 0, tank);
+// 冷氣主機、天線、管線
+add(rbox(.9, .5, .6, .06), C.grayL, 1.15, RY + .65, 1.2);
+const ant = new THREE.Group(); ant.position.set(-1.3, RY + .4, -1.1); root.add(ant);
+add(new THREE.CylinderGeometry(.04, .04, 1.4, 8), C.gray, 0, .7, 0, ant);
+for (let i = 0; i < 3; i++) add(new THREE.CylinderGeometry(.025, .025, .9, 6), C.gray, 0, 1.0 + i * .18, 0, ant).rotation.z = Math.PI / 2;
+add(new THREE.CylinderGeometry(.09, .09, 5 * FH, 12), C.blueL, FW / 2 + .2, 5 * FH / 2, FD / 2 - .2);
+// 小門（1F）
+add(rbox(.8, 1.0, .1, .06), C.org, -1.0 + 1.0, SLAB + .5, FD / 2 + .03);
+
+root.position.y = -(5 * FH + 1.6) / 2;
+
+/* ---- 等角相機 ---- */
+const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, .1, 100);
+cam.position.set(20, 20 * Math.tan(Math.atan(1 / Math.SQRT2)) * Math.SQRT2, 20); cam.lookAt(0, 0, 0);
+const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(-3, 9, 7); scene.add(sun);
+scene.add(new THREE.AmbientLight(0xffffff, 1.4));
+
+function resize() {
+  const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false);
+  const v = 6.6, a = w / h; cam.left = -v * a; cam.right = v * a; cam.top = v; cam.bottom = -v; cam.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+/* ---- 拖曳旋轉 ---- */
+let rot = 0, drag = null;
+canvas.addEventListener('pointerdown', e => { drag = { x:e.clientX, r:rot }; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointermove', e => { if (drag) rot = drag.r + (e.clientX - drag.x) * .01; });
+canvas.addEventListener('pointerup', () => drag = null);
+(function loop(){ root.rotation.y += (rot - root.rotation.y) * .15; renderer.render(scene, cam); requestAnimationFrame(loop); })();
+</script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+/* 食路｜帳號（登入視窗、頁首頭像選單）與全站浮動聊聊 */
+
+/* ── 登入視窗：左邊一截深藍票根，右邊是表單，像一張登車票 ── */
+.acc-dlg{ border:2px solid var(--ink); border-radius:20px; background:var(--paper); color:var(--ink); padding:0; width:min(560px,94vw); margin:auto; overflow:visible;
+  box-shadow:0 10px 0 var(--ink); display:none; }
+.acc-dlg[open]{ display:grid; grid-template-columns:76px 1fr; animation:accIn .32s var(--ease); }
+.acc-dlg::backdrop{ background:rgba(41,40,39,.55); }
+@keyframes accIn{ from{ opacity:0; transform:translateY(18px) scale(.97); } }
+.acc-stub{ position:relative; background:var(--blue-d); border-radius:18px 0 0 18px; border-right:2px dashed var(--paper); color:var(--blue-l);
+  display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:24px 0 20px; }
+.acc-stub span{ writing-mode:vertical-rl; font-size:var(--fs-xs); letter-spacing:.3em; }
+.acc-stub i{ width:30px; height:30px; border-radius:50%; background:var(--org); border:2px solid var(--ink); box-shadow:inset -5px -5px 0 rgba(0,0,0,.18); }
+.acc-stub b{ font-size:var(--fs-m); color:var(--paper); }
+/* 票根和表單交界的兩個半圓缺口 */
+.acc-stub::before, .acc-stub::after{ content:""; position:absolute; right:-14px; width:26px; height:26px; border-radius:50%; background:var(--cream); border:2px solid var(--ink); }
+.acc-stub::before{ top:-14px; clip-path:inset(50% 0 0 0); }
+.acc-stub::after{ bottom:-14px; clip-path:inset(0 0 50% 0); }
+.acc-form{ display:grid; gap:16px; padding:24px 28px 24px; }
+.acc-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }
+.acc-h{ font-size:var(--fs-m); font-weight:900; margin:8px 0 4px; line-height:1.3; }
+.acc-why{ font-size:var(--fs-xs); color:rgba(41,40,39,.72); }
+.acc-x{ all:unset; cursor:pointer; width:38px; height:38px; display:grid; place-items:center; border:2px solid var(--ink); border-radius:50%; font-weight:900; background:var(--paper); flex:none; }
+.acc-x:hover{ background:var(--ink); color:var(--paper); }
+.acc-x:focus-visible{ outline:3px solid var(--blue-ui); outline-offset:2px; }
+.acc-f{ display:grid; gap:8px; align-content:start; }
+.acc-f > span{ font-size:var(--fs-xs); font-weight:700; }
+.acc-f input, .acc-f select{ font:inherit; font-size:var(--fs-s); border:2px solid var(--ink); border-radius:10px; padding:8px 12px; background:#fff; color:var(--ink); width:100%; }
+.acc-f input:focus-visible, .acc-f select:focus-visible{ outline:3px solid var(--blue-ui); outline-offset:1px; }
+.acc-note{ display:flex; gap:8px; align-items:flex-start; font-size:var(--fs-xs); line-height:1.6; background:var(--org-t); border-radius:10px; padding:8px 12px; }
+.acc-note__i{ flex:none; display:grid; place-items:center; width:20px; height:20px; border-radius:50%; background:var(--org-d); color:var(--paper); font-style:normal; font-weight:900; font-size:var(--fs-xs); margin-top:1px; }
+.acc-err{ font-size:var(--fs-xs); font-weight:700; color:var(--org-d); min-height:1.2em; margin-top:-8px; }
+.acc-foot{ display:flex; justify-content:space-between; align-items:center; gap:16px; }
+.acc-foot .press{ cursor:pointer; font-family:inherit; }
+.acc-link{ font-weight:700; color:var(--blue-ui); text-decoration:underline; text-underline-offset:4px; }
+.acc-link:hover{ color:var(--org-d); }
+
+/* ── 頁首：登入鈕／頭像 ── */
+.acc-slot{ position:relative; display:flex; align-items:center; }
+/* 頁首右側：站牌、貼一則、頭像／登入、漢堡鍵是同一組，彼此一律 12px（頁首本身的間距是 24px） */
+.top .top__station ~ .press, .top .top__station ~ .acc-slot, .top .top__station ~ .burger{ margin-left:-12px; }
+.acc-in{ cursor:pointer; font-family:inherit; }
+.acc-me{ all:unset; cursor:pointer; display:grid; place-items:center; width:46px; height:46px; border-radius:50%; border:2px solid var(--ink); background:var(--paper); box-shadow:0 4px 0 var(--ink); transition:transform .08s, box-shadow .08s; }
+.acc-me:hover{ transform:translateY(-1px); box-shadow:0 5px 0 var(--ink); }
+.acc-me:active{ transform:translateY(4px); box-shadow:0 0 0 var(--ink); }
+.acc-me:focus-visible{ outline:3px solid var(--blue-ui); outline-offset:3px; }
+.acc-av{ display:grid; place-items:center; width:34px; height:34px; border-radius:50%; background:var(--org); color:var(--paper); font-style:normal; font-weight:900; font-size:var(--fs-s); flex:none; }
+.acc-av--shop{ background:var(--org-d); }   /* 商家也是圓形、填滿底色，只用較深的橘色區分 */
+.acc-menu{ position:absolute; top:calc(100% + 12px); right:0; z-index:60; width:240px; background:var(--paper); border:2px solid var(--ink); border-radius:14px; box-shadow:0 5px 0 var(--ink); padding:8px; animation:flsIn .14s var(--ease); transform-origin:top right; }
+.acc-menu[hidden]{ display:none; }
+.acc-menu__who{ display:flex; align-items:center; gap:8px; padding:8px 8px 12px; margin-bottom:4px; border-bottom:2px dashed var(--gray-l); }
+.acc-menu__who p{ display:grid; line-height:1.35; min-width:0; }
+.acc-menu__who b{ font-size:var(--fs-s); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.acc-menu__who span{ font-size:var(--fs-xs); color:var(--blue-ui); }
+.acc-menu [role="menuitem"]{ all:unset; box-sizing:border-box; cursor:pointer; display:flex; align-items:center; justify-content:space-between; width:100%; padding:8px 12px; border-radius:9px; font-size:var(--fs-s); font-weight:700; color:var(--ink); }
+.acc-menu [role="menuitem"]:hover, .acc-menu [role="menuitem"]:focus-visible{ background:var(--org-t); }
+.acc-menu__out{ color:rgba(41,40,39,.6) !important; }
+
+/* ── 浮動聊聊 ── */
+.acc-fab{ all:unset; position:fixed; right:28px; bottom:28px; z-index:65; cursor:pointer; display:flex; align-items:center; gap:8px; padding:8px 20px 8px 16px;
+  background:var(--blue-d); color:var(--paper); border:2px solid var(--ink); border-radius:999px; box-shadow:0 5px 0 var(--ink); font-weight:900; font-size:var(--fs-s);
+  transition:transform .2s var(--ease), box-shadow .08s, opacity .2s; }
+.acc-fab[hidden]{ display:none; }
+.acc-fab svg{ width:30px; height:27px; display:block; }
+.acc-fab:hover{ transform:translateY(-2px); }
+.acc-fab:active{ transform:translateY(5px); box-shadow:0 0 0 var(--ink); }
+.acc-fab:focus-visible{ outline:3px solid var(--org); outline-offset:4px; }
+.acc-fab.away{ transform:translateY(140%); opacity:0; pointer-events:none; }
+.acc-fab__n{ position:absolute; top:-8px; right:-6px; min-width:24px; height:24px; padding:0 8px; display:grid; place-items:center; border-radius:999px; background:var(--org); color:var(--paper); border:2px solid var(--ink); font:600 var(--fs-xs)/1 var(--f-mono); }
+.acc-fab__n[hidden]{ display:none; }
+
+.acc-inbox{ position:fixed; right:28px; bottom:98px; z-index:66; width:min(380px, calc(100vw - 40px)); max-height:min(560px, calc(100vh - 190px)); display:flex; flex-direction:column;
+  background:var(--paper); border:2px solid var(--ink); border-radius:18px; box-shadow:0 8px 0 var(--ink); overflow:hidden;
+  opacity:0; transform:translateY(14px) scale(.98); transform-origin:bottom right; transition:opacity .2s, transform .22s var(--ease); }
+.acc-inbox[hidden]{ display:none; }
+.acc-inbox.on{ opacity:1; transform:none; }
+.acc-inbox__head{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:16px 16px 16px; background:var(--cream); border-bottom:2px solid var(--ink); }
+.acc-inbox__h{ font-size:var(--fs-m); font-weight:900; line-height:1.3; margin-top:4px; }
+.acc-threads{ list-style:none; overflow:auto; padding:8px; }
+.acc-thread{ all:unset; box-sizing:border-box; cursor:pointer; position:relative; display:grid; grid-template-columns:56px 1fr; gap:12px; align-items:center; width:100%; padding:8px; border-radius:12px; }
+.acc-thread + .acc-thread{ margin-top:2px; }
+.acc-threads li + li{ border-top:2px dashed var(--gray-l); }
+.acc-thread:hover, .acc-thread:focus-visible{ background:var(--org-t); }
+.acc-thread__ph{ width:56px; height:56px; border-radius:12px; border:2px solid var(--ink); background:var(--blue-t); overflow:hidden; }
+.acc-thread__ph img{ width:100%; height:100%; object-fit:cover; display:block; }
+.acc-thread__txt{ display:grid; gap:2px; min-width:0; }
+.acc-thread__txt b{ display:flex; align-items:center; gap:8px; font-size:var(--fs-s); }
+.acc-thread__txt .tag{ font-size:var(--fs-xs); font-style:normal; padding:0 8px; }
+.tag--shop{ background:var(--paper); color:var(--org-d); }
+.acc-thread__txt small{ font-size:var(--fs-xs); color:var(--blue-ui); }
+.acc-ok{ color:var(--org-d); font-weight:700; }
+.acc-thread__last{ font-size:var(--fs-xs); color:rgba(41,40,39,.72); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.acc-thread.is-new .acc-thread__last{ color:var(--ink); font-weight:700; }
+.acc-dot{ position:absolute; right:12px; top:14px; width:11px; height:11px; border-radius:50%; background:var(--org); border:2px solid var(--ink); }
+.acc-empty{ padding:24px 20px 24px; display:grid; gap:16px; justify-items:start; }
+.acc-empty p{ font-size:var(--fs-s); line-height:1.7; }
+.acc-empty b{ display:block; }
+
+/* ── 小提示 ── */
+.acc-toast{ position:fixed; left:50%; bottom:34px; z-index:300; transform:translate(-50%,20px); opacity:0; pointer-events:none;
+  background:var(--ink); color:var(--paper); font-weight:700; font-size:var(--fs-s); padding:8px 24px; border-radius:999px; transition:opacity .25s, transform .3s var(--ease); }
+.acc-toast.on{ opacity:1; transform:translate(-50%,0); }
+
+@media (prefers-reduced-motion: reduce){ .acc-dlg[open], .acc-menu{ animation:none; } .acc-inbox, .acc-fab{ transition:none; } }

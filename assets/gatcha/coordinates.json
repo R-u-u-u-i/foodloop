@@ -1,0 +1,122 @@
+{
+  "canvas": {
+    "width": 2000,
+    "height": 2400,
+    "origin": "top_left",
+    "unit": "px"
+  },
+  "reference": {
+    "file": "full.png",
+    "source_file": "放大膠囊空間的復古轉蛋機.png",
+    "source_width": 1145,
+    "source_height": 1374,
+    "resize": "uniform; no crop or reposition"
+  },
+  "glass_ball": {
+    "center": {
+      "x": 994,
+      "y": 701
+    },
+    "radius": 572,
+    "estimated": true
+  },
+  "lever_pivot": {
+    "x": 1424,
+    "y": 1623
+  },
+  "left_window_inner": {
+    "top_left": {
+      "x": 568,
+      "y": 1464
+    },
+    "top_right": {
+      "x": 744,
+      "y": 1533
+    },
+    "bottom_right": {
+      "x": 744,
+      "y": 1796
+    },
+    "bottom_left": {
+      "x": 568,
+      "y": 1730
+    }
+  },
+  "right_porthole_inner_quad": {
+    "top_left": {
+      "x": 1105,
+      "y": 1590
+    },
+    "top_right": {
+      "x": 1287,
+      "y": 1519
+    },
+    "bottom_right": {
+      "x": 1287,
+      "y": 1716
+    },
+    "bottom_left": {
+      "x": 1105,
+      "y": 1787
+    }
+  },
+  "egg_exit_inner": {
+    "top_left": {
+      "x": 550,
+      "y": 1837
+    },
+    "top_right": {
+      "x": 779,
+      "y": 1925
+    },
+    "bottom_right": {
+      "x": 779,
+      "y": 2109
+    },
+    "bottom_left": {
+      "x": 550,
+      "y": 2016
+    }
+  },
+  "right_panel": {
+    "top_left": {
+      "x": 1010,
+      "y": 1555
+    },
+    "top_right": {
+      "x": 1489,
+      "y": 1371
+    },
+    "bottom_right": {
+      "x": 1489,
+      "y": 1998
+    },
+    "bottom_left": {
+      "x": 1010,
+      "y": 2198
+    }
+  },
+  "lever_flat": {
+    "canvas": {
+      "width": 600,
+      "height": 600
+    },
+    "pivot": {
+      "x": 300,
+      "y": 480
+    },
+    "note": "requested target, not measured from flat asset"
+  },
+  "notes": [
+    "All positions are measured or estimated from the resized latest full image, not from independent generated parts.",
+    "Quadrilaterals are virtual corners obtained by extending straight edges through rounded corners; clockwise TL, TR, BR, BL.",
+    "Glass sphere is a proposed circle fitted to cap and front collar, not an existing outline. Rear collar is absent in the reference.",
+    "Egg exit quadrilateral includes the visible inner floor; use a rounded clip mask if needed.",
+    "Coordinates are image-based estimates, not exact 3D geometry."
+  ],
+  "right_panel_angle_degrees": {
+    "top_edge": -21.01,
+    "bottom_edge": -22.66,
+    "mean": -21.84
+  }
+}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>食在好味道｜食路 FoodLoop</title>
+<script>/* 從換頁轉場過來：在頁面畫出來之前，先把上一頁畫好的施工圖原樣擺回去，銜接時才不會閃一下 */try{var r=JSON.parse(sessionStorage.getItem("fl.sheet")||"null"),h=sessionStorage.getItem("fl.sheetHTML"),f=location.pathname.split("/").pop()||"index.html";if(r){document.documentElement.classList.add("sheet-in");if(h&&r.f===f&&Date.now()-r.t<8000){var d=document.createElement("div");d.className="sheet sheet--pre";d.setAttribute("aria-hidden","true");d.innerHTML=h;document.documentElement.appendChild(d)}}}catch(e){}</script>
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<meta name="description" content="一台食譜販賣機，六本小食譜，照狀況分類：太多了、太熟了、快壞了、只剩一點點、隔夜的、果皮菜梗。">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/font-dela.css">
+<link rel="stylesheet" href="css/lenis.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/chrome.css">
+<link rel="stylesheet" href="css/account.css">
+<link rel="stylesheet" href="css/chat.css">
+<link rel="stylesheet" href="css/recipes.css">
+<script>/* 從換頁轉場過來時，先把圖紙會用到的字型叫起來，圖紙上的字才不會晚一步換字型 */if(document.fonts&&document.documentElement.classList.contains("sheet-in")){try{["400 100px \"Dela FL\"","900 40px \"Noto Sans TC\"","700 16px \"Noto Sans TC\"","400 16px \"Noto Sans TC\"","400 12px \"JetBrains Mono\"","600 12px \"JetBrains Mono\""].forEach(function(f){document.fonts.load(f,"No.0123456789首頁逛食物流動指南路新思在好味道關於我們註冊一顆番茄，從這裡出發多的、缺都貼份四個站拉下換想法大袋怎麼吃完如果也有辦張上車票扭蛋警示燈時鐘牌扳手把STATIONSHEETSCALETITLEDATEFOODLOOPROUTEDRAWING")})}catch(e){}}</script>
+</head>
+<body data-page="recipes" data-station="KIOSK ／ 食在好味道">
+
+<main class="rc">
+  <section class="phero">
+    <div>
+      <p class="eyebrow mono"><b>05</b> RECIPES ／ 食在好味道</p>
+      <h1 class="phero__h display">一大袋食物，怎麼吃完？</h1>
+      <p class="phero__p">六本小食譜，照「狀況」分類。<br>挑一本，按下去，它就掉出來給你。</p>
+    </div>
+  </section>
+  <div class="prail" aria-hidden="true"></div>
+
+  <!-- 販賣機 -->
+  <section class="vmsec">
+    <div class="vm" id="vm">
+      <!-- 頂部：旋轉燈＋招牌 -->
+      <div class="vm__beacon" aria-hidden="true"><i></i></div>
+      <header class="vm__sign">
+        <i class="bolt"></i><i class="bolt"></i>
+        <b class="display">食譜販賣機</b>
+        <span class="mono">MODEL FL-05 ／ RECIPE VENDING</span>
+        <i class="bolt"></i><i class="bolt"></i>
+      </header>
+
+      <div class="vm__body">
+        <i class="bolt bolt--tl"></i><i class="bolt bolt--tr"></i><i class="bolt bolt--bl"></i><i class="bolt bolt--br"></i>
+        <!-- 玻璃窗與書架 -->
+        <div class="vm__win">
+          <i class="vm__light" aria-hidden="true"></i>
+          <div class="vm__shelf" id="shelf"></div>
+          <div class="vm__lip" aria-hidden="true"></div>
+          <i class="vm__glare" aria-hidden="true"></i>
+        </div>
+
+        <!-- 控制面板 -->
+        <div class="vm__panel">
+          <div class="vm__screen mono" aria-live="polite"><span id="screen">SELECT ▸</span></div>
+          <div class="vm__keys" id="keys"></div>
+          <div class="vm__gauge" aria-hidden="true">
+            <svg viewBox="0 0 64 40"><path d="M6 36 A26 26 0 0 1 58 36" class="g-arc"/><path d="M6 36 A26 26 0 0 1 24 12" class="g-red"/><line x1="32" y1="36" x2="32" y2="14" class="g-needle" id="needle"/><circle cx="32" cy="36" r="3.5" class="g-hub"/></svg>
+            <span class="mono">FRESHNESS</span>
+          </div>
+          <div class="vm__nocoin mono"><i aria-hidden="true"></i>NO COIN<br><small>按了就掉</small></div>
+        </div>
+      </div>
+
+      <!-- 取書口 -->
+      <div class="vm__bay">
+        <i class="bolt bolt--bl"></i><i class="bolt bolt--br"></i>
+        <div class="vm__slot" id="tray"><i class="vm__hinge"></i><i class="vm__flap" id="flap"></i><button type="button" class="vm__got" id="got" aria-label="取書口" disabled><b id="gotT"></b></button></div>
+        <span class="vm__bayLabel mono">取書口 ▸ TAKE</span>
+      </div>
+      <div class="vm__base" aria-hidden="true"><i></i><i></i></div>
+      <i class="vm__pipe" aria-hidden="true"><b></b><b></b><u></u><u></u></i>
+    </div>
+
+    <aside class="vminfo" id="info" aria-live="polite"></aside>
+  </section>
+
+  <!-- 全部書目 -->
+  <section class="idx">
+    <header class="idx__head">
+      <p class="eyebrow mono"><b>A</b> INDEX ／ 全部書目</p>
+      <h2 class="idx__h display">每一本都是一種狀況</h2>
+    </header>
+    <div class="idx__grid" id="idx"></div>
+  </section>
+</main>
+
+<!-- 翻開的書 -->
+<dialog class="reader" id="reader" aria-labelledby="rdTitle">
+  <div class="book2" id="book2">
+    <div class="book2__page book2__page--l" id="pgL"></div>
+    <div class="book2__page book2__page--r" id="pgR"></div>
+    <i class="book2__cover" id="bkCover" aria-hidden="true"></i>
+  </div>
+  <footer class="reader__foot">
+    <button type="button" class="pg" id="pgPrev"><i class="tri tri--l" aria-hidden="true"></i> 上一道</button>
+    <span class="mono" id="pgNo">1 ／ 2</span>
+    <button type="button" class="pg" id="pgNext">下一道 <i class="tri" aria-hidden="true"></i></button>
+    <button type="button" class="press press--sm" id="rdClose">闔上書</button>
+  </footer>
+</dialog>
+
+<script src="js/chrome.js"></script>
+<script src="js/account.js"></script>
+<script src="js/data.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/recipes.js"></script>
+<script src="js/vendor/lenis.min.js"></script>
+<script src="js/smooth.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/sheet.js"></script>
+</body>
+</html>

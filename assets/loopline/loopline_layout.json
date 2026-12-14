@@ -1,0 +1,175 @@
+{
+  "canvas": {
+    "width": 2400,
+    "height": 1600,
+    "origin": "top-left",
+    "units": "px"
+  },
+  "platform": {
+    "cx": 1200,
+    "cy": 800,
+    "rx": 1060,
+    "ry": 530,
+    "thickness": 110
+  },
+  "track": {
+    "cx": 1200,
+    "cy": 800,
+    "rx": 930,
+    "ry": 465,
+    "inner": [
+      885,
+      442.5
+    ],
+    "outer": [
+      975,
+      487.5
+    ],
+    "stop": [
+      1200,
+      1265
+    ]
+  },
+  "buildingZone": {
+    "cx": 1200,
+    "cy": 800,
+    "rx": 830,
+    "ry": 415
+  },
+  "clock": {
+    "pivot": [
+      1177,
+      556
+    ],
+    "faceRadius": 53,
+    "axisX": [
+      40,
+      10
+    ],
+    "axisY": [
+      0,
+      53
+    ]
+  },
+  "station": {
+    "bbox": [
+      1002,
+      984,
+      1398,
+      1173
+    ]
+  },
+  "opening": {
+    "bbox": [
+      620,
+      560,
+      1780,
+      1260
+    ]
+  },
+  "buildings": [
+    {
+      "name": "公寓",
+      "position": "中間偏左",
+      "bbox": [
+        883,
+        544,
+        1189,
+        1010
+      ]
+    },
+    {
+      "name": "食物裝載機",
+      "position": "左前方",
+      "bbox": [
+        636,
+        745,
+        974,
+        1157
+      ]
+    },
+    {
+      "name": "抵達艙",
+      "position": "右前方",
+      "bbox": [
+        1385,
+        821,
+        1757,
+        1142
+      ]
+    },
+    {
+      "name": "鐘塔",
+      "position": "中央偏後",
+      "bbox": [
+        1083,
+        305,
+        1383,
+        749
+      ]
+    },
+    {
+      "name": "小月台",
+      "position": "正前方停車點內側",
+      "bbox": [
+        1002,
+        984,
+        1398,
+        1173
+      ]
+    },
+    {
+      "name": "斜屋頂住宅",
+      "position": "左後方",
+      "bbox": [
+        666,
+        528,
+        871,
+        757
+      ]
+    },
+    {
+      "name": "平頂住宅",
+      "position": "右後方",
+      "bbox": [
+        1444,
+        511,
+        1649,
+        708
+      ]
+    },
+    {
+      "name": "斜屋頂住宅",
+      "position": "右側",
+      "bbox": [
+        1554,
+        600,
+        1781,
+        834
+      ]
+    }
+  ],
+  "car": {
+    "file": "loopline_car.png",
+    "canvas": [
+      600,
+      600
+    ],
+    "groundAnchor": [
+      300,
+      538
+    ],
+    "visibleWidth": 559,
+    "displayCanvasWidth": 160
+  },
+  "exchange": {
+    "file": "loopline_exchange.png",
+    "canvas": [
+      1600,
+      800
+    ],
+    "oranges": "right",
+    "eggs": "left"
+  },
+  "notes": "建築外框、鐘面位置和投影軸為估計值。車廂座標使用獨立畫布。"
+}

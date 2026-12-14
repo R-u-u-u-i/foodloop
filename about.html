@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>關於我們｜食路 FoodLoop</title>
+<script>/* 從換頁轉場過來：在頁面畫出來之前，先把上一頁畫好的施工圖原樣擺回去，銜接時才不會閃一下 */try{var r=JSON.parse(sessionStorage.getItem("fl.sheet")||"null"),h=sessionStorage.getItem("fl.sheetHTML"),f=location.pathname.split("/").pop()||"index.html";if(r){document.documentElement.classList.add("sheet-in");if(h&&r.f===f&&Date.now()-r.t<8000){var d=document.createElement("div");d.className="sheet sheet--pre";d.setAttribute("aria-hidden","true");d.innerHTML=h;document.documentElement.appendChild(d)}}}catch(e){}</script>
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<meta name="description" content="如果食物，也有下一站。食路是一條讓多出來的食物，找到下一張餐桌的路線。">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/font-dela.css">
+<link rel="stylesheet" href="css/lenis.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/chrome.css">
+<link rel="stylesheet" href="css/account.css">
+<link rel="stylesheet" href="css/chat.css">
+<link rel="stylesheet" href="css/about.css">
+<script>/* 從換頁轉場過來時，先把圖紙會用到的字型叫起來，圖紙上的字才不會晚一步換字型 */if(document.fonts&&document.documentElement.classList.contains("sheet-in")){try{["400 100px \"Dela FL\"","900 40px \"Noto Sans TC\"","700 16px \"Noto Sans TC\"","400 16px \"Noto Sans TC\"","400 12px \"JetBrains Mono\"","600 12px \"JetBrains Mono\""].forEach(function(f){document.fonts.load(f,"No.0123456789首頁逛食物流動指南路新思在好味道關於我們註冊一顆番茄，從這裡出發多的、缺都貼份四個站拉下換想法大袋怎麼吃完如果也有辦張上車票扭蛋警示燈時鐘牌扳手把STATIONSHEETSCALETITLEDATEFOODLOOPROUTEDRAWING")})}catch(e){}}</script>
+</head>
+<body data-page="about" data-station="ABOUT ／ 關於我們">
+
+<main class="ab">
+  <!-- 開場：從月台前的特寫，往下捲慢慢拉遠成整座環狀線 -->
+  <section class="ahero" id="hero" aria-labelledby="ahH">
+    <div class="ahero__pin">
+      <div class="ahero__txt">
+        <p class="eyebrow mono"><b>05</b> ABOUT ／ 關於食路</p>
+        <h1 class="ahero__h display" id="ahH">如果食物，也有下一站。</h1>
+        <p class="ahero__p">這是一條讓多出來的食物，找到下一張餐桌的路線。</p>
+      </div>
+      <div class="ahero__scene">
+        <canvas class="ll" id="llOpen" role="img" aria-label="食路環狀線：深藍色的天空下浮著一座圓形平台，平台上是一座小鎮；一節載著番茄的車廂沿著環狀軌道繞行，最後停進月台。"></canvas>
+      </div>
+      <p class="ahero__cap" id="heroCap" aria-hidden="true">番茄進站了，接下來跟著它走一段路。<span class="mono">出發 ▾</span></p>
+      <p class="ahero__scroll mono" id="heroHint" aria-hidden="true">往下捲，跟著番茄進站 <i></i></p>
+    </div>
+  </section>
+  <div class="edge" aria-hidden="true"></div>
+
+  <!-- 路線：番茄車沿著軌道往下，一站一站停 -->
+  <div class="route" id="route">
+    <div class="route__track" aria-hidden="true"><i class="route__ghost"></i><i class="route__done" id="trackDone"></i><b class="route__stop"></b></div>
+    <div class="rcar" id="rcar" aria-hidden="true">
+      <svg viewBox="0 -120 600 660"><defs><clipPath id="rcLip"><ellipse cx="300" cy="180" rx="240" ry="83"/><rect x="-300" y="-600" width="1200" height="780"/></clipPath></defs>
+        <ellipse cx="300" cy="530" rx="250" ry="56" fill="rgba(41,40,39,.16)"/>
+        <image href="assets/loopline/loopline_car.webp" width="600" height="600"/>
+        <g clip-path="url(#rcLip)"><image href="assets/tomato.svg" x="150" y="-46" width="300" height="331"/></g>
+      </svg>
+    </div>
+
+    <!-- STOP 01 起點 -->
+    <section class="stn stn--a" data-stn aria-labelledby="aH">
+      <p class="sign mono"><i></i><b>STOP 01</b> 起點 ／ THE FIRST STOP</p>
+      <div class="sa">
+        <div class="sa__txt">
+          <h2 class="stn__h display" id="aH">一碗湯，從三樓走到五樓。</h2>
+          <div class="sa__beat" data-scene="then">
+            <p>小時候住在老公寓，樓上樓下都認識。鄰居常常敲門，手上拿著吃不完的東西：一袋橘子、半鍋滷肉、阿嬤田裡多種的菜。我們家多煮了湯，也會盛一碗端上樓。</p>
+          </div>
+          <div class="sa__beat" data-scene="now">
+            <p>長大後搬進電梯大樓，對門住的是誰都不太確定。可是滑手機的時候，還是常常看到有人問：「多買了一箱水果，有人要嗎？」也有人在問：「附近有誰剛好多兩顆蛋？」</p>
+          </div>
+          <div class="sa__beat" data-scene="now">
+            <p>原來大家都還想分享，只是少了一條路。</p>
+            <p class="sa__end">所以我們鋪了一條。</p>
+          </div>
+        </div>
+        <figure class="sa__fig" id="saFig" aria-label="從前的老公寓樓梯間，和現在的電梯大樓走廊">
+          <div class="sa__stage">
+            <img class="sa__img sa__img--then" src="assets/about/A1_stairwell.webp" width="1017" height="1161" alt="老公寓的樓梯間剖面：紅色鐵門、鞋櫃和盆栽，三樓門口放著一碗冒著熱氣的湯。">
+            <svg class="sa__img sa__img--now" viewBox="0 0 1400 1000" role="img" aria-label="電梯大樓的走廊，一排關著的門；前面一支手機上有兩則訊息。">
+              <image href="assets/about/A2_corridor.webp" width="1400" height="1000"/>
+              <g class="bub" id="bubTop"></g><g class="bub" id="bubBot"></g>
+            </svg>
+          </div>
+          <figcaption class="sa__cap mono"><span class="on" data-cap="then">從前 ／ 老公寓</span><span data-cap="now">現在 ／ 電梯大樓</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- STOP 02 名字 -->
+    <section class="stn stn--b" data-stn aria-labelledby="bH">
+      <p class="sign mono"><i></i><b>STOP 02</b> 名字 ／ THE NAME</p>
+      <h2 class="stn__h display" id="bH">食路，是食物走的路。</h2>
+      <div class="eq">
+        <article class="eqc">
+          <img class="eqc__img" src="assets/about/B1_food.webp" width="761" height="734" alt="一個木箱裡裝著番茄、吐司、青菜和雞蛋。">
+          <p class="eqc__k display">食</p>
+          <p class="eqc__p">家裡多出來的、菜園多種的、店裡當天賣不完的，每一份食物。</p>
+        </article>
+        <span class="eq__op display" aria-hidden="true">+</span>
+        <article class="eqc">
+          <svg class="eqc__img" viewBox="0 0 761 748" role="img" aria-label="一小段軌道旁立著站牌，寫著「下一站」。">
+            <image href="assets/about/B2_route.webp" width="761" height="748"/><g class="signtx" id="signB2"></g>
+          </svg>
+          <p class="eqc__k display">路</p>
+          <p class="eqc__p">從一扇門走到另一扇門，從「多出來」走到「剛好需要」。</p>
+        </article>
+        <span class="eq__op display" aria-hidden="true">=</span>
+        <article class="eqc eqc--loop">
+          <img class="eqc__img" src="assets/about/B3_loop.webp" width="762" height="398" alt="一圈小小的環狀軌道，上面一節車廂載著番茄。">
+          <p class="eqc__k display">LOOP</p>
+          <p class="eqc__p">今天你有多的，明天也許換你在找。食物在路上繞一圈，人和人之間也多了一點來往。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- STOP 03 雙向 -->
+    <section class="stn stn--c" data-stn aria-labelledby="cH">
+      <p class="sign mono"><i></i><b>STOP 03</b> 雙向 ／ BOTH WAYS</p>
+      <div class="sc__pin" id="scPin"><div class="sc">
+        <div class="sc__txt">
+          <h2 class="stn__h display" id="cH">今天，你有多的。<br>明天，或許你也有想找的。</h2>
+          <p>在食路，沒有固定誰給、誰拿。每個人都可以貼出自己多的，也可以直接說自己缺什麼；看到順路的，約個時間地點就好。</p>
+          <ul class="sc__keys" aria-label="兩種貼文">
+            <li><span class="tag tag--have">我有多的</span> 貼出來，等人接手</li>
+            <li><span class="tag tag--want">我想找</span> 說出來，等人接上</li>
+          </ul>
+        </div>
+        <figure class="sc__fig" id="scFig">
+          <div class="xch" role="img" aria-label="兩棟小房子之間有兩條軌道：載著橘子的小車往右開，載著雞蛋的小車往左開，在中間交會。">
+            <img class="xch__bg" src="assets/about/ex_bg.webp" width="1479" height="454" alt="">
+            <div class="xch__car" id="xEgg"><img src="assets/about/ex_egg.webp" alt=""><img class="go" src="assets/about/ex_egg_go.webp" alt=""></div>
+            <div class="xch__car" id="xOrange"><img src="assets/about/ex_orange.webp" alt=""><img class="go" src="assets/about/ex_orange_go.webp" alt=""></div>
+          </div>
+          <figcaption class="mono">同一條路，兩個方向</figcaption>
+        </figure>
+      </div></div>
+    </section>
+
+    <!-- STOP 04 守則 -->
+    <section class="stn stn--d" data-stn aria-labelledby="dH">
+      <p class="sign mono"><i></i><b>STOP 04</b> 守則 ／ OUR PRINCIPLES</p>
+      <div class="sd__head">
+        <h2 class="stn__h display" id="dH">我們相信的三件事</h2>
+        <p class="sd__hint">像三張車票。讀完一張，就在上面蓋個章；三張都蓋好，終點的車就能發車。<b class="mono" id="stampCount">0 ／ 3</b></p>
+      </div>
+      <div class="tix">
+        <article class="tix__t" data-tix="0">
+          <p class="tix__top mono"><span>TICKET 01</span><span>路線守則</span></p>
+          <img class="tix__img" src="assets/about/D1_switch.webp" width="761" height="729" alt="兩條軌道在轉轍器匯成一條。">
+          <h3 class="tix__h">沒有誰欠誰，只是剛好順路。</h3>
+          <p>有人多煮了一份，有人正好缺這一味。貼出來的人不是在做善事，接手的人也不欠什麼；兩邊剛好接上，食物就沒有被浪費。</p>
+          <button class="tix__stamp" type="button" aria-pressed="false"><span class="tix__slot mono">蓋章處</span><span class="sr">在第一張車票蓋章</span></button>
+        </article>
+        <article class="tix__t" data-tix="1">
+          <p class="tix__top mono"><span>TICKET 02</span><span>路線守則</span></p>
+          <img class="tix__img" src="assets/about/D2_gate.webp" width="718" height="761" alt="一座票閘，投幣口被一塊鉚釘蓋板封住。">
+          <h3 class="tix__h">食路不經手金錢</h3>
+          <p>大多數的食物都是免費接手，也不用回禮。如果雙方私下說好要付一點，食路不反對，也不鼓勵；平台本身不處理任何費用。</p>
+          <button class="tix__stamp" type="button" aria-pressed="false"><span class="tix__slot mono">蓋章處</span><span class="sr">在第二張車票蓋章</span></button>
+        </article>
+        <article class="tix__t" data-tix="2">
+          <p class="tix__top mono"><span>TICKET 03</span><span>路線守則</span></p>
+          <svg class="tix__img" viewBox="0 0 761 722" role="img" aria-label="兩扇相鄰的門之間只有一小段軌道，距離牌寫著 50 m。">
+            <image href="assets/about/D3_nearby.webp" width="761" height="722"/><g class="signtx" id="signD3"></g>
+          </svg>
+          <h3 class="tix__h">越近越好</h3>
+          <p>食物走的路越短，越新鮮、越不浪費。最好的接手，常常就在同一條巷子裡。</p>
+          <button class="tix__stamp" type="button" aria-pressed="false"><span class="tix__slot mono">蓋章處</span><span class="sr">在第三張車票蓋章</span></button>
+        </article>
+      </div>
+      <article class="shopline">
+        <svg class="shopline__img" viewBox="0 0 1139 880" role="img" aria-label="一間麵包店，橘白條紋遮雨棚下的櫃台擺著幾籃麵包。">
+          <image href="assets/about/D4_bakery.webp" width="1139" height="880"/><g class="signtx" id="signD4"></g>
+        </svg>
+        <div class="shopline__txt">
+          <p class="shopline__k mono"><span class="tag tag--shop">商家</span> SHOPS ／ 商家</p>
+          <h3 class="tix__h">商家也能上車</h3>
+          <p>麵包店、菜攤、早餐店，關店前常常剩下一些當天的食物。商家可以一次貼出整批，大家各自預留一份、拿著取貨碼到店裡取，不用一對一約時間。</p>
+          <a class="shopline__go" href="market.html?type=shop">看看今天的商家 <i class="tri" aria-hidden="true"></i></a>
+        </div>
+      </article>
+    </section>
+
+    <!-- 終點：回到環狀線 -->
+    <section class="stn stn--end" data-stn aria-labelledby="endH">
+      <p class="sign sign--end mono"><i></i><b>終點</b> 回到環狀線 ／ THE LOOP</p>
+      <h2 class="stn__h display" id="endH">讓食路繼續轉動的，<br>是每一個願意參與的人。</h2>
+      <div class="end__frame">
+        <canvas class="ll" id="llEnd" role="img" aria-label="鏡頭跟著載著番茄的車廂：繞城一圈後停在抵達艙前，番茄跳上輸送帶、滑進艙裡。"></canvas>
+        <p class="end__badge mono" id="endBadge" aria-hidden="true">月台 ／ 等待發車</p>
+      </div>
+      <div class="end__ctl">
+        <div class="end__go">
+          <button class="press" type="button" id="depart" disabled>發車 <i class="tri" aria-hidden="true"></i></button>
+          <p class="end__note" id="departNote" aria-live="polite">三張車票還沒蓋章。<a href="#dH" id="backToTix">回去蓋章 ▲</a></p>
+        </div>
+        <div class="end__ways">
+          <a class="press press--ghost" href="market.html?post=1&amp;as=have">我有多的 <i class="tri" aria-hidden="true"></i></a>
+          <a class="press press--ghost" href="market.html?type=want">我想找 <i class="tri" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 版權頁 -->
+  <section class="colo" aria-labelledby="coloH">
+    <p class="eyebrow mono" id="coloH"><b>F</b> COLOPHON ／ 版權頁</p>
+    <p class="colo__p">食路 FoodLoop 是一個前端課程的專題作品。網站上的貼文是示範資料，聊聊的回覆是自動產生的；帳號、貼文和收集紀錄只存在你自己的瀏覽器裡，不會傳到任何地方，密碼也不會被儲存。</p>
+    <dl class="colo__dl">
+      <div><dt class="mono">設計與開發</dt><dd>食路小精靈</dd></div>
+      <div><dt class="mono">字體</dt><dd>Dela Gothic One、Noto Sans TC、JetBrains Mono</dd></div>
+      <div><dt class="mono">技術</dt><dd>HTML、CSS、JavaScript</dd></div>
+      <div><dt class="mono">年份</dt><dd>2026</dd></div>
+    </dl>
+  </section>
+</main>
+
+<script src="js/chrome.js"></script>
+<script src="js/account.js"></script>
+<script src="js/data.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/about.js"></script>
+<script src="js/vendor/lenis.min.js"></script>
+<script src="js/smooth.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/sheet.js"></script>
+</body>
+</html>

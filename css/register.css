@@ -1,0 +1,35 @@
+/* 食路｜註冊頁 */
+.rg{ padding-bottom:96px; }
+.rg__card{ position:relative; width:min(880px, calc(100% - 48px)); margin:-36px auto 0; z-index:2; display:grid; grid-template-columns:1fr 1.15fr; gap:0;
+  background:var(--paper); border:2px solid var(--ink); border-radius:20px; box-shadow:0 10px 0 var(--ink); overflow:hidden; }
+.rg__legend{ display:flex; align-items:center; gap:8px; font-size:var(--fs-s); font-weight:900; margin-bottom:16px; }
+.rg__legend .mono{ display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; background:var(--ink); color:var(--paper); font-size:var(--fs-xs); }
+
+/* 左：身分選擇 */
+.rg__who{ border:0; margin:0; padding:28px 24px 32px; background:var(--cream); border-right:2px dashed var(--ink); display:grid; gap:16px; align-content:start; }
+.rg__who legend{ float:left; width:100%; padding:0; }
+.who{ display:block; cursor:pointer; }
+.who input{ position:absolute; opacity:0; pointer-events:none; }
+.who__card{ position:relative; display:grid; grid-template-columns:96px 1fr; grid-template-rows:auto 1fr; column-gap:16px; align-items:center;
+  padding:16px 16px 16px 12px; border:2px solid var(--ink); border-radius:16px; background:var(--paper); box-shadow:0 5px 0 var(--ink);
+  transition:transform .15s var(--ease), box-shadow .15s, background .15s; }
+.who__art{ grid-row:1 / 3; width:96px; height:auto; display:block; }
+.who__card b{ font-size:var(--fs-m); font-weight:900; align-self:end; }
+.who__card small{ font-size:var(--fs-xs); line-height:1.6; color:rgba(41,40,39,.75); align-self:start; }
+.who__tick{ position:absolute; top:12px; right:12px; width:22px; height:22px; border-radius:50%; border:2px solid var(--ink); background:var(--paper); }
+.who:hover .who__card{ transform:translateY(-2px); box-shadow:0 7px 0 var(--ink); }
+.who input:checked + .who__card{ background:var(--org-t); }
+.who input:checked + .who__card .who__tick{ background:var(--org); box-shadow:inset 0 0 0 4px var(--paper); }
+.who input:focus-visible + .who__card{ outline:3px solid var(--blue-ui); outline-offset:3px; }
+
+/* 右：欄位 */
+.rg__fields{ padding:28px 32px 32px; display:grid; gap:16px; align-content:start; }
+.rg__row{ display:grid; grid-template-columns:1.3fr 1fr; gap:12px; align-items:start; }
+.rg__row[hidden], .rg__fields [hidden]{ display:none; }
+.rg__fields .acc-err{ margin-top:0; min-height:0; }
+.rg__foot{ display:flex; justify-content:space-between; align-items:center; gap:16px; margin-top:4px; }
+.rg__foot p{ font-size:var(--fs-xs); }
+.rg__foot .press{ cursor:pointer; font-family:inherit; }
+.rg__login{ all:unset; cursor:pointer; font-weight:700; color:var(--blue-ui); text-decoration:underline; text-underline-offset:4px; font-size:var(--fs-xs); }
+.rg__login:focus-visible{ outline:3px solid var(--blue-ui); outline-offset:3px; }
+.rg__already{ font-size:var(--fs-s); font-weight:700; background:var(--blue-t); border-radius:10px; padding:8px 16px; display:flex; gap:12px; flex-wrap:wrap; }

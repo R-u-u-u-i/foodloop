@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>逛逛食物｜食路 FoodLoop</title>
+<script>/* 從換頁轉場過來：在頁面畫出來之前，先把上一頁畫好的施工圖原樣擺回去，銜接時才不會閃一下 */try{var r=JSON.parse(sessionStorage.getItem("fl.sheet")||"null"),h=sessionStorage.getItem("fl.sheetHTML"),f=location.pathname.split("/").pop()||"index.html";if(r){document.documentElement.classList.add("sheet-in");if(h&&r.f===f&&Date.now()-r.t<8000){var d=document.createElement("div");d.className="sheet sheet--pre";d.setAttribute("aria-hidden","true");d.innerHTML=h;document.documentElement.appendChild(d)}}}catch(e){}</script>
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<meta name="description" content="多的、缺的，都貼在這裡。有多的就貼出來，缺什麼也直接說，看到順路的就約個時間。">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/font-dela.css">
+<link rel="stylesheet" href="css/lenis.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/chrome.css">
+<link rel="stylesheet" href="css/account.css">
+<link rel="stylesheet" href="css/chat.css">
+<link rel="stylesheet" href="css/market.css">
+<script>/* 從換頁轉場過來時，先把圖紙會用到的字型叫起來，圖紙上的字才不會晚一步換字型 */if(document.fonts&&document.documentElement.classList.contains("sheet-in")){try{["400 100px \"Dela FL\"","900 40px \"Noto Sans TC\"","700 16px \"Noto Sans TC\"","400 16px \"Noto Sans TC\"","400 12px \"JetBrains Mono\"","600 12px \"JetBrains Mono\""].forEach(function(f){document.fonts.load(f,"No.0123456789首頁逛食物流動指南路新思在好味道關於我們註冊一顆番茄，從這裡出發多的、缺都貼份四個站拉下換想法大袋怎麼吃完如果也有辦張上車票扭蛋警示燈時鐘牌扳手把STATIONSHEETSCALETITLEDATEFOODLOOPROUTEDRAWING")})}catch(e){}}</script>
+</head>
+<body data-page="market" data-station="FL-04 ／ 月台">
+
+<main class="mk">
+  <!-- 標題 -->
+  <section class="mk__hero">
+    <div>
+      <p class="eyebrow mono"><b>04</b> PLATFORM ／ 月台</p>
+      <h1 class="mk__h display">月台上，今天有這些。</h1>
+      <p class="mk__p">多的、缺的，都貼在這裡。看到順路的，就約個時間。</p>
+    </div>
+    <dl class="stats mono" id="stats" aria-label="今日統計">
+      <div><dt>等人接手</dt><dd id="stPosts">00</dd></div>
+      <div><dt>已約定</dt><dd id="stAgreed">00</dd></div>
+      <div><dt>今天已流動</dt><dd id="stFlow">0000</dd></div>
+    </dl>
+  </section>
+  <div class="mk__rail" aria-hidden="true"></div>
+
+  <!-- 篩選列 -->
+  <section class="mk__bar" aria-label="篩選">
+    <div class="seg" id="seg" data-v="all" role="radiogroup" aria-label="貼文類型">
+      <span class="seg__knob" aria-hidden="true"></span>
+      <button type="button" role="radio" aria-checked="true" data-v="all">全部 <em id="nAll">0</em></button>
+      <button type="button" role="radio" aria-checked="false" data-v="have">我有多的 <em id="nHave">0</em></button>
+      <button type="button" role="radio" aria-checked="false" data-v="want">我想找 <em id="nWant">0</em></button>
+      <button type="button" role="radio" aria-checked="false" data-v="shop">商家 <em id="nShop">0</em></button>
+    </div>
+
+    <label class="search">
+      <span class="sr">搜尋食物或地點</span>
+      <input type="search" id="q" placeholder="搜尋食物、地點" autocomplete="off">
+    </label>
+
+    <label class="sort">
+      <span class="sr">排序</span>
+      <select id="sort">
+        <option value="new">最新貼出</option>
+        <option value="due">即將截止</option>
+        <option value="near">離我最近</option>
+      </select>
+    </label>
+
+    <div class="chips" id="chips" role="group" aria-label="食物種類"></div>
+  </section>
+
+  <!-- 卡片牆 -->
+  <section class="wall" id="wall" aria-live="polite"></section>
+  <p class="empty" id="empty" hidden>這一站沒有符合的貼文。<br>換個條件看看，或是自己貼一則。</p>
+
+  <div class="mk__end">
+    <button class="press" type="button" data-open-post>貼一則 <i class="tri" aria-hidden="true"></i></button>
+  </div>
+</main>
+
+<!-- 貼一則 -->
+<dialog class="dlg" id="postDlg" aria-labelledby="dlgTitle">
+  <form id="postForm" method="dialog" novalidate>
+    <header class="dlg__head">
+      <div>
+        <p class="eyebrow mono"><b>01</b> LOADING ／ 裝載口</p>
+        <h2 class="dlg__h" id="dlgTitle">貼一則，讓它上路</h2>
+      </div>
+      <button type="button" class="x" id="dlgX" aria-label="關閉">✕</button>
+    </header>
+
+    <div class="pick" role="radiogroup" aria-label="貼文類型">
+      <label><input type="radio" name="type" value="have" checked><span class="tag tag--have">我有多的</span></label>
+      <label><input type="radio" name="type" value="want"><span class="tag tag--want">我想找</span></label>
+      <label><input type="radio" name="type" value="shop"><span class="tag tag--shop">我是商家</span></label>
+    </div>
+
+    <div class="shopf" id="shopFields" hidden>
+      <div class="grid2">
+        <label class="f"><span>店名</span><input name="shopName" maxlength="12" placeholder="例：小麥麵包坊" autocomplete="off"><small class="err" data-for="shopName"></small></label>
+        <label class="f"><span>總共幾份</span><input name="total" type="number" min="1" max="99" value="5" inputmode="numeric"><small class="err" data-for="total"></small></label>
+      </div>
+      <div class="grid2">
+        <label class="f"><span>製作或進貨時間</span><input name="made" type="time" value="08:00"><small class="err" data-for="made"></small></label>
+        <label class="f"><span>幾點開始可以拿</span><input name="from" type="time" value="19:00"><small class="err" data-for="from"></small></label>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <label class="f"><span id="lbTitle">是什麼食物</span>
+        <input name="title" maxlength="14" placeholder="例：牛番茄" autocomplete="off">
+        <small class="err" data-for="title"></small></label>
+      <label class="f"><span id="lbQty">有多少</span>
+        <input name="qty" maxlength="12" placeholder="例：3 顆、一小袋" autocomplete="off">
+        <small class="err" data-for="qty"></small></label>
+    </div>
+
+    <div class="grid3">
+      <label class="f"><span>種類</span>
+        <select name="cat"></select></label>
+      <label class="f"><span>哪一天</span>
+        <select name="day"><option value="0">今天</option><option value="1">明天</option><option value="2">後天</option></select></label>
+      <label class="f"><span id="lbTime">幾點前可以交接</span>
+        <input type="time" name="time" value="18:30">
+        <small class="err" data-for="time"></small></label>
+    </div>
+
+    <label class="f"><span id="lbPlace">在哪裡交接</span>
+      <input name="place" maxlength="24" placeholder="例：大安區・捷運站出口" autocomplete="off">
+      <small class="hint">建議約在人多的公共場所。</small>
+      <small class="err" data-for="place"></small></label>
+
+    <div class="grid2">
+      <label class="f" id="nickF"><span>你的暱稱</span>
+        <input name="nick" maxlength="8" value="我" autocomplete="off"></label>
+      <label class="f"><span>想補充的話（選填）</span>
+        <input name="note" maxlength="30" placeholder="例：買太多，還很新鮮" autocomplete="off"></label>
+    </div>
+    <div class="f photo">
+        <span>照片（選填）</span>
+        <div class="photo__row">
+          <label class="file"><input type="file" id="photo" accept="image/*">選擇照片</label>
+          <img id="photoPrev" alt="" hidden>
+          <button type="button" class="link" id="photoClear" hidden>移除</button>
+        </div>
+    </div>
+
+    <footer class="dlg__foot">
+      <button type="button" class="ghost" id="dlgCancel">先不要</button>
+      <button type="submit" class="press">發車 <i class="tri" aria-hidden="true"></i></button>
+    </footer>
+  </form>
+</dialog>
+
+<!-- 食物詳情 -->
+<dialog class="dlg det" id="detDlg" aria-labelledby="detTitle">
+  <button type="button" class="x det__x" id="detX" aria-label="關閉">✕</button>
+  <div id="detBody"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/chrome.js"></script>
+<script src="js/account.js"></script>
+<script src="js/data.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/market.js"></script>
+<script src="js/vendor/lenis.min.js"></script>
+<script src="js/smooth.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/sheet.js"></script>
+</body>
+</html>

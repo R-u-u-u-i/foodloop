@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>食路新思路｜食路 FoodLoop</title>
+<script>/* 從換頁轉場過來：在頁面畫出來之前，先把上一頁畫好的施工圖原樣擺回去，銜接時才不會閃一下 */try{var r=JSON.parse(sessionStorage.getItem("fl.sheet")||"null"),h=sessionStorage.getItem("fl.sheetHTML"),f=location.pathname.split("/").pop()||"index.html";if(r){document.documentElement.classList.add("sheet-in");if(h&&r.f===f&&Date.now()-r.t<8000){var d=document.createElement("div");d.className="sheet sheet--pre";d.setAttribute("aria-hidden","true");d.innerHTML=h;document.documentElement.appendChild(d)}}}catch(e){}</script>
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<meta name="description" content="一台思路扭蛋機。拉一下拉桿，轉出一個看待食物的新角度：料理靈感、保存撇步、換個想法、食物的旅程。">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/font-dela.css">
+<link rel="stylesheet" href="css/lenis.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/chrome.css">
+<link rel="stylesheet" href="css/account.css">
+<link rel="stylesheet" href="css/chat.css">
+<link rel="stylesheet" href="css/idea.css">
+<script>/* 從換頁轉場過來時，先把圖紙會用到的字型叫起來，圖紙上的字才不會晚一步換字型 */if(document.fonts&&document.documentElement.classList.contains("sheet-in")){try{["400 100px \"Dela FL\"","900 40px \"Noto Sans TC\"","700 16px \"Noto Sans TC\"","400 16px \"Noto Sans TC\"","400 12px \"JetBrains Mono\"","600 12px \"JetBrains Mono\""].forEach(function(f){document.fonts.load(f,"No.0123456789首頁逛食物流動指南路新思在好味道關於我們註冊一顆番茄，從這裡出發多的、缺都貼份四個站拉下換想法大袋怎麼吃完如果也有辦張上車票扭蛋警示燈時鐘牌扳手把STATIONSHEETSCALETITLEDATEFOODLOOPROUTEDRAWING")})}catch(e){}}</script>
+</head>
+<body data-page="idea" data-station="IDEAS ／ 食路新思路">
+
+<main class="ia" id="ia">
+  <section class="phero ihero">
+    <div aria-hidden="true"></div>
+    <div class="ihero__txt">
+      <p class="eyebrow mono"><b>03</b> IDEAS ／ 食路新思路</p>
+      <h1 class="phero__h display">拉一下，換個想法。</h1>
+      <p class="phero__p">一台思路扭蛋機，裝著 25 個看待食物的新角度。</p>
+      <a class="gcount mono" href="#book" aria-label="收集進度，前往收集冊"><span>COLLECTED</span><b id="cntN">00</b><em>／ 25</em><i class="tri" aria-hidden="true"></i></a>
+    </div>
+  </section>
+  <div class="prail" aria-hidden="true"></div>
+
+  <section class="gsec">
+    <!-- 左：扭蛋機舞台（座標＝零件畫布 1145×1374） -->
+    <div class="gwrap" id="gwrap">
+      <div class="gm" id="gm">
+        <!-- 背景：藍圖圓盤與地面陰影 -->
+        <svg class="g-full g-bg" viewBox="0 0 1145 1374" aria-hidden="true">
+          <defs>
+            <pattern id="bp" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#C6DCE4" stroke-width="1.4"/></pattern>
+            <radialGradient id="flr" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#1F5A73" stop-opacity=".30"/><stop offset=".7" stop-color="#1F5A73" stop-opacity=".12"/><stop offset="1" stop-color="#1F5A73" stop-opacity="0"/></radialGradient>
+            <radialGradient id="gback" cx=".44" cy=".40" r=".62"><stop offset="0" stop-color="#F4FAFB"/><stop offset=".72" stop-color="#E2EFF3"/><stop offset="1" stop-color="#C9DFE7"/></radialGradient>
+          </defs>
+          <ellipse cx="572" cy="1334" rx="380" ry="66" fill="url(#flr)"/>
+          <circle cx="569.1" cy="401.3" r="325" fill="url(#gback)"/>
+        </svg>
+
+        <img class="g-part" data-part="collar_back" alt="">
+        <canvas class="g-caps" id="caps" aria-hidden="true"></canvas>
+
+        <!-- 玻璃球正面：反光、厚度、外框 -->
+        <svg class="g-full g-glass" viewBox="0 0 1145 1374" aria-hidden="true">
+          <defs>
+            <clipPath id="gclip"><circle cx="569.1" cy="401.3" r="327.5"/></clipPath>
+            <radialGradient id="gvol" cx=".42" cy=".38" r=".62"><stop offset=".55" stop-color="#A9CBD8" stop-opacity="0"/><stop offset=".9" stop-color="#7FB0C2" stop-opacity=".22"/><stop offset="1" stop-color="#4D8DA5" stop-opacity=".38"/></radialGradient>
+            <filter id="soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+            <filter id="soft2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+          </defs>
+          <g clip-path="url(#gclip)">
+            <circle cx="569.1" cy="401.3" r="327.5" fill="url(#gvol)"/>
+            <ellipse cx="569" cy="318" rx="296" ry="58" fill="#0F4E63" opacity=".16" filter="url(#soft)"/>
+            <!-- 窗戶倒影 -->
+            <g fill="#fff" opacity=".42" filter="url(#soft2)">
+              <path d="M720 150 L808 196 L790 236 L702 190 Z"/>
+              <path d="M690 214 L778 260 L766 286 L678 240 Z"/>
+            </g>
+            <path d="M318 520 Q306 380 380 270" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" opacity=".78"/>
+            <path d="M302 584 Q290 560 288 540" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".7"/>
+            <path d="M410 238 Q430 224 452 214" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".8"/>
+            <path d="M846 470 Q834 560 772 616" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".38"/>
+            <circle cx="569.1" cy="401.3" r="316" fill="none" stroke="#fff" stroke-width="3" opacity=".55"/>
+          </g>
+          <circle cx="569.1" cy="401.3" r="325" fill="none" stroke="#0E1211" stroke-width="5.5"/>
+        </svg>
+
+        <img class="g-part" data-part="base" alt="">
+
+        <!-- 機身正面的小機關（依照面的方向做仿射對位） -->
+        <svg class="g-full g-face" viewBox="0 0 1145 1374" aria-hidden="true">
+          <defs>
+            <linearGradient id="inside" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B3F52"/><stop offset="1" stop-color="#155F78"/></linearGradient>
+            <radialGradient id="portIn" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#1B6C88"/><stop offset="1" stop-color="#0B3F52"/></radialGradient>
+            <radialGradient id="capShade" cx=".36" cy=".32" r=".78"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".24"/></radialGradient>
+            <clipPath id="winClip"><rect transform="matrix(0.9245 0.3624 0 1 325.2 838.1)" x="1" y="1" width="107" height="150.3" rx="10"/></clipPath>
+            <clipPath id="portClip"><circle transform="matrix(0.9245 -0.3611 0 1 632.6 910.3)" cx="56.4" cy="56.4" r="51"/></clipPath>
+            <clipPath id="chuteClip"><rect transform="matrix(0.9245 0.3554 0 1 314.9 1051.7)" x="0" y="0" width="141.8" height="104" rx="12"/></clipPath>
+          </defs>
+
+          <!-- 滑軌窗 -->
+          <g clip-path="url(#winClip)">
+            <g transform="matrix(0.9245 0.3624 0 1 325.2 838.1)">
+              <rect width="109" height="153" fill="url(#inside)"/>
+              <path d="M18 0V153M54 0V153M90 0V153" stroke="#0A3546" stroke-width="2"/>
+              <g id="rails"></g>
+              <g id="bell" class="bell"></g>
+            </g>
+            <g id="winCap"></g>
+            <g transform="matrix(0.9245 0.3624 0 1 325.2 838.1)" fill="#fff">
+              <path d="M70 -4 L98 -4 L34 157 L6 157 Z" opacity=".16"/>
+              <path d="M104 -4 L112 -4 L48 157 L40 157 Z" opacity=".12"/>
+            </g>
+          </g>
+          <rect transform="matrix(0.9245 0.3624 0 1 325.2 838.1)" x="1" y="1" width="107" height="150.3" rx="10" fill="none" stroke="#0E1211" stroke-width="4.5"/>
+
+          <!-- 齒輪舷窗 -->
+          <g clip-path="url(#portClip)">
+            <g transform="matrix(0.9245 -0.3611 0 1 632.6 910.3)">
+              <rect width="113" height="113" fill="url(#portIn)"/>
+              <g id="gears"></g>
+              <path d="M26 30 A40 40 0 0 1 64 14" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".5"/>
+              <path d="M90 74 A40 40 0 0 1 80 90" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".3"/>
+            </g>
+          </g>
+          <circle transform="matrix(0.9245 -0.3611 0 1 632.6 910.3)" cx="56.4" cy="56.4" r="51" fill="none" stroke="#0E1211" stroke-width="4.5"/>
+
+          <!-- 銘牌 -->
+          <g id="plate" transform="matrix(0.9245 -0.355 0 1 622 1061)">
+            <text class="g-plate" x="76" y="27" text-anchor="middle">FL-06</text>
+          </g>
+
+          <!-- 出蛋口：滾出來的扭蛋與塑膠擋片 -->
+          <g clip-path="url(#chuteClip)">
+            <g id="chuteCap"></g>
+            <g transform="matrix(0.9245 0.3554 0 1 314.9 1051.7)">
+              <g id="flap" class="g-flap">
+                <path d="M6 0H136V50Q71 58 6 50Z" fill="#A9CBD8" fill-opacity=".5"/>
+                <path d="M30 6L52 6L36 46L14 46Z" fill="#fff" opacity=".45"/>
+                <path d="M6 50Q71 58 136 50" fill="none" stroke="#0E1211" stroke-width="4"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+
+        <img class="g-part" data-part="collar_front" alt="">
+        <img class="g-part" data-part="cap_front" alt="">
+
+        <!-- 拉桿（在右側面的平面裡轉動） -->
+        <button class="g-lever" id="lever" type="button" aria-label="拉下拉桿，轉一顆扭蛋">
+          <svg viewBox="0 0 1145 1374" aria-hidden="true">
+            <g id="leverG">
+              <line id="rodK" x1="815" y1="929" x2="873" y2="809" stroke="#0E1211" stroke-width="31" stroke-linecap="round"/>
+              <line id="rodC" x1="815" y1="929" x2="873" y2="809" stroke="#FAE1C1" stroke-width="20" stroke-linecap="round"/>
+              <line id="rodH" x1="815" y1="929" x2="873" y2="809" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+              <circle cx="815.2" cy="929.2" r="14" fill="#FAE1C1" stroke="#0E1211" stroke-width="5"/>
+              <circle cx="815.2" cy="929.2" r="4.5" fill="#0E1211"/>
+              <g id="knob">
+                <circle r="31" fill="#EA6630" stroke="#0E1211" stroke-width="5.5"/>
+                <path d="M24 -8 A26 26 0 0 1 -10 24 A32 32 0 0 0 24 -8Z" fill="#B8431F" opacity=".55"/>
+                <ellipse cx="-10" cy="-13" rx="10" ry="5.5" transform="rotate(-35 -10 -13)" fill="#fff" opacity=".9"/>
+              </g>
+            </g>
+          </svg>
+        </button>
+
+        <!-- 滾出來的扭蛋（可以點） -->
+        <button class="g-out" id="out" type="button" aria-label="點開扭蛋" hidden><svg viewBox="-36 -36 72 72" aria-hidden="true"></svg></button>
+        <div class="g-hint" id="hint" aria-hidden="true"><i></i><span>往下拉</span></div>
+      </div>
+    </div>
+
+    <!-- 右：怎麼玩／紙條 -->
+    <div class="gside">
+      <aside class="gpanel" id="panel" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <!-- 收集冊 -->
+  <section class="book" id="book">
+    <header class="book__head">
+      <p class="eyebrow mono"><b>A</b> COLLECTION ／ 收集冊</p>
+      <h2 class="book__h display">收集冊</h2>
+      <p class="book__p">四個系列各 6 顆，還有 1 顆藏在機器裡。點已收集的扭蛋，可以再讀一次。</p>
+    </header>
+    <div class="book__rows" id="rows"></div>
+  </section>
+
+  <!-- 對照實驗：同一顆番茄（js/lab.js） -->
+  <section class="lab" id="lab" aria-labelledby="labH">
+    <header class="book__head">
+      <p class="eyebrow mono"><b>B</b> EXPERIMENT ／ 對照實驗</p>
+      <h2 class="book__h display" id="labH">同一顆番茄</h2>
+      <p class="book__p">兩個觀察槽，放進同一天、同一顆多出來的番茄。拉動下面的時間軸，看看七天後，它們各自去了哪裡。</p>
+    </header>
+    <div class="lab__sheet">
+      <div class="lab__bar mono">
+        <span>EXPERIMENT 01 ／ 同一顆番茄　・　觀察期 7 天</span>
+        <span class="lab__day">DAY <span class="lab__digits" id="labDigits"><i>0</i><i>1</i></span> / 07</span>
+      </div>
+      <div class="lab__grid">
+        <article class="grp grp--a" id="grpA">
+          <p class="grp__tag mono"><b>A</b> 組</p>
+          <h3 class="grp__h">多出來了，但沒有人知道</h3>
+          <div class="ch">
+            <svg class="ch__svg" viewBox="0 0 400 470" aria-hidden="true">
+            <g class="ch__base"><rect x="22" y="392" width="356" height="52" rx="6"/><rect x="150" y="404" width="100" height="28" rx="4" class="ch__plate"/>
+              <text x="200" y="423" class="ch__plateT">A-01</text><circle cx="44" cy="418" r="5"/><circle cx="356" cy="418" r="5"/>
+              <rect x="48" y="444" width="44" height="14" rx="3"/><rect x="308" y="444" width="44" height="14" rx="3"/></g>
+            <rect x="56" y="108" width="288" height="284" class="ch__glass"/>
+            <g class="ch__ref"><path d="M86 140 L136 140 L96 360 L56 360 Z"/><path d="M150 140 L166 140 L126 360 L110 360 Z"/></g>
+            <g class="ch__post"><rect x="44" y="104" width="16" height="290" rx="3"/><rect x="340" y="104" width="16" height="290" rx="3"/></g>
+            <g class="ch__ticks"><line x1="340" y1="380" x2="326" y2="380"/><line x1="340" y1="356" x2="332" y2="356"/><line x1="340" y1="332" x2="326" y2="332"/><line x1="340" y1="308" x2="332" y2="308"/><line x1="340" y1="284" x2="326" y2="284"/><line x1="340" y1="260" x2="332" y2="260"/><line x1="340" y1="236" x2="326" y2="236"/><line x1="340" y1="212" x2="332" y2="212"/><line x1="340" y1="188" x2="326" y2="188"/><line x1="340" y1="164" x2="332" y2="164"/><line x1="340" y1="140" x2="326" y2="140"/></g>
+            <ellipse cx="200" cy="372" rx="112" ry="14" class="ch__dish"/>
+            <g class="ch__cap"><rect x="34" y="84" width="332" height="26" rx="6"/><rect x="176" y="62" width="48" height="22" rx="5"/><circle cx="54" cy="97" r="5"/><circle cx="346" cy="97" r="5"/></g>
+          </svg>
+            <div class="spec" id="specA">
+              <img class="sp sp--t" data-s="1" alt="">
+              <img class="sp sp--t" data-s="2" alt="">
+              <img class="sp sp--t" data-s="3" alt="">
+              <img class="sp sp--t" data-s="4" alt="">
+              <span class="sp sp--gone mono">已丟棄</span>
+            </div>
+          </div>
+          <p class="grp__log"><span class="mono" data-log-day>DAY 01</span><b data-log>放在冰箱角落。</b></p>
+        </article>
+        <article class="grp grp--b" id="grpB">
+          <p class="grp__tag mono"><b>B</b> 組</p>
+          <h3 class="grp__h">多出來了，貼上食路</h3>
+          <div class="ch">
+            <svg class="ch__svg" viewBox="0 0 400 470" aria-hidden="true">
+            <g class="ch__base"><rect x="22" y="392" width="356" height="52" rx="6"/><rect x="150" y="404" width="100" height="28" rx="4" class="ch__plate"/>
+              <text x="200" y="423" class="ch__plateT">B-01</text><circle cx="44" cy="418" r="5"/><circle cx="356" cy="418" r="5"/>
+              <rect x="48" y="444" width="44" height="14" rx="3"/><rect x="308" y="444" width="44" height="14" rx="3"/></g>
+            <rect x="56" y="108" width="288" height="284" class="ch__glass"/>
+            <g class="ch__ref"><path d="M86 140 L136 140 L96 360 L56 360 Z"/><path d="M150 140 L166 140 L126 360 L110 360 Z"/></g>
+            <g class="ch__post"><rect x="44" y="104" width="16" height="290" rx="3"/><rect x="340" y="104" width="16" height="290" rx="3"/></g>
+            <g class="ch__ticks"><line x1="340" y1="380" x2="326" y2="380"/><line x1="340" y1="356" x2="332" y2="356"/><line x1="340" y1="332" x2="326" y2="332"/><line x1="340" y1="308" x2="332" y2="308"/><line x1="340" y1="284" x2="326" y2="284"/><line x1="340" y1="260" x2="332" y2="260"/><line x1="340" y1="236" x2="326" y2="236"/><line x1="340" y1="212" x2="332" y2="212"/><line x1="340" y1="188" x2="326" y2="188"/><line x1="340" y1="164" x2="332" y2="164"/><line x1="340" y1="140" x2="326" y2="140"/></g>
+            <ellipse cx="200" cy="372" rx="112" ry="14" class="ch__dish"/>
+            <g class="ch__cap"><rect x="34" y="84" width="332" height="26" rx="6"/><rect x="176" y="62" width="48" height="22" rx="5"/><circle cx="54" cy="97" r="5"/><circle cx="346" cy="97" r="5"/></g>
+          </svg>
+            <div class="spec" id="specB">
+              <img class="sp sp--cart" src="assets/loader/loader_cart.webp" alt="">
+              <img class="sp sp--t" data-s="1" alt="">
+              <img class="sp sp--cart sp--cartf" src="assets/loader/loader_cart.webp" alt="">
+              <span class="sp sp--post mono">貼出來了</span>
+              <span class="sp sp--bubble">我剛好缺！</span>
+              <img class="sp sp--soup" data-k="full" alt="">
+              <img class="sp sp--soup" data-k="empty" alt="">
+              <img class="sp sp--soup" data-k="clean" alt="">
+              <svg class="sp sp--shine" viewBox="0 0 120 60" aria-hidden="true"><path d="M20 30 L24 22 L28 30 L24 38 Z M16 30 L32 30"/><path d="M92 14 L95 8 L98 14 L95 20 Z M89 14 L101 14"/><path d="M104 40 L106 36 L108 40 L106 44 Z"/></svg>
+              <span class="sp sp--ticket"><small class="mono">FOODLOOP TICKET</small><b>已流動</b><small class="mono">牛番茄 1 顆 → 樓下</small></span>
+            </div>
+          </div>
+          <p class="grp__log"><span class="mono" data-log-day>DAY 01</span><b data-log>貼出來：牛番茄 1 顆。</b></p>
+        </article>
+      </div>
+      <div class="lab__time">
+        <button class="press press--sm lab__play" type="button" id="labPlay"><i class="tri" aria-hidden="true"></i><span>開始觀察</span></button>
+        <div class="lab__track">
+          <input type="range" id="labRange" min="1" max="7" step="1" value="1" aria-label="觀察天數" aria-valuetext="第 1 天">
+          <ol class="lab__ticks mono" aria-hidden="true"><li>第 1 天</li><li>第 2 天</li><li>第 3 天</li><li>第 4 天</li><li>第 5 天</li><li>第 6 天</li><li>第 7 天</li></ol>
+        </div>
+      </div>
+      <div class="lab__end" id="labEnd" aria-live="polite">
+        <p class="lab__stamp"><small class="mono">CONCLUSION ／ 結論</small><b>同一顆番茄，差別只在有沒有人知道它多出來。</b></p>
+        <a class="press lab__go" href="market.html?post=1&amp;as=have">我家也有多的，貼一則 <i class="tri" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="js/chrome.js"></script>
+<script src="js/account.js"></script>
+<script src="js/data.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/idea-data.js"></script>
+<script src="js/idea.js"></script>
+<script src="js/lab.js"></script>
+<script src="js/vendor/lenis.min.js"></script>
+<script src="js/smooth.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/sheet.js"></script>
+</body>
+</html>
